@@ -31,6 +31,10 @@ input:focus,textarea:focus{border-color:#8a4dff}
 .btn.o{background:none;border:1px solid var(--bd);color:var(--tx)}
 .row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;cursor:pointer;transition:background .15s}
 .row:hover{background:var(--cd)}
+.row{position:relative}
+.bd{position:absolute;top:2px;inset-inline-start:40px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg);pointer-events:none}
+nav button{position:relative}
+.nbd{position:absolute;top:3px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font-size:10px;font-weight:700;font-style:normal;display:grid;place-items:center}
 .row b{flex:1}
 .av{width:44px;height:44px;border-radius:50%;background:var(--g) center/cover;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
 .big{width:96px;height:96px;font-size:36px;margin:8px auto}
@@ -147,7 +151,7 @@ function look(){ const r = document.documentElement; r.dataset.t = TH; r.lang = 
 look();
 
 let sb, me, prof, cur = 'chats', mode = 'login', convId, ch, replyTo, editing, typingT, rec;
-let feed = [], seenLocal = new Set(), shown = 80, noOlder = false, msgsNow = [], extra = [], stSoon = null, chSoon = null;
+let unread = {}, feed = [], seenLocal = new Set(), shown = 80, noOlder = false, msgsNow = [], extra = [], stSoon = null, chSoon = null;
 const tabs = [['chats','💬'],['friends','👥'],['groups','🫂'],['stories','✨'],['profile','👤'],['settings','⚙️']];
 
 ['contextmenu'].forEach(e => document.addEventListener(e, x => { if (!/^(INPUT|TEXTAREA)$/.test(x.target.tagName)) x.preventDefault(); }));
@@ -222,7 +226,7 @@ function media(p, b = 'media'){
   })().finally(() => jobs.delete(k));
   jobs.set(k, job); return job;
 }
-function wipeLocal(){ epoch++; urls.forEach(u => URL.revokeObjectURL(u)); urls.clear(); jobs.clear(); sc.clear(); feed = []; seenLocal = new Set();
+function wipeLocal(){ epoch++; unread = {}; try { navigator.clearAppBadge?.()?.catch(() => {}); } catch (e) {} document.title = 'SIMO – سيمو'; urls.forEach(u => URL.revokeObjectURL(u)); urls.clear(); jobs.clear(); sc.clear(); feed = []; seenLocal = new Set();
   Object.keys(localStorage).filter(k => /^simo(C|M|D|Prof)_/.test(k)).forEach(k => localStorage.removeItem(k)); idbClear(); }
 
 // --- الرسائل: تُحفظ على الجهاز ويُجلب الجديد والمعدَّل فقط ---
@@ -266,26 +270,46 @@ const loadOlder = id => queued(id, async () => {
 });
 
 // --- قائمة المحادثات ---
+// ===== عدّاد الرسائل غير المقروءة: على الصف، وعلى تبويب المحادثات، وعلى أيقونة التطبيق =====
+const fmtN = n => n > 99 ? '99+' : n;
+function setBadges(){
+  document.querySelectorAll('.row[data-id]').forEach(r => { r.querySelector('.bd')?.remove(); const n = unread[r.dataset.id] || 0;
+    if (n){ const b = document.createElement('span'); b.className = 'bd'; b.textContent = fmtN(n); r.append(b); } });
+}
+function updateBadge(){
+  const n = Object.values(unread).reduce((a, b) => a + b, 0);
+  try { (n ? navigator.setAppBadge?.(n) : navigator.clearAppBadge?.())?.catch(() => {}); } catch (e) {} // أيقونة التطبيق المثبّت
+  document.title = (n ? `(${fmtN(n)}) ` : '') + 'SIMO – سيمو';
+  const b = $('#nb'); if (b){ b.textContent = fmtN(n); b.hidden = !n; }
+  setBadges();
+}
+const seedUnread = rows => rows.forEach(r => { if (!(r.id in unread)) unread[r.id] = r.n || 0; });
 async function fetchChats(){
-  const ep = epoch, { data: cm, error } = await sb.from('conversation_members').select('conversation_id,conversations(kind,groups(name,description,avatar_path))').eq('user_id', me.id);
+  const ep = epoch, { data: cm, error } = await sb.from('conversation_members').select('conversation_id,last_read_at,conversations(kind,groups(name,description,avatar_path))').eq('user_id', me.id);
   if (error) return null;
-  const ids = cm.map(x => x.conversation_id), ot = {};
+  const ids = cm.map(x => x.conversation_id), ot = {}, lr = Object.fromEntries(cm.map(x => [x.conversation_id, x.last_read_at]));
   if (ids.length){
     const { data, error: e2 } = await sb.from('conversation_members').select('conversation_id,profiles(id,username,display_name,avatar_path)').in('conversation_id', ids).neq('user_id', me.id);
     if (e2) return null; data.forEach(x => ot[x.conversation_id] = x.profiles);
   }
+  const counts = await Promise.all(ids.map(async id => {
+    if (id == convId) return 0;
+    let q = sb.from('messages').select('id', { count: 'exact', head: true }).eq('conversation_id', id).neq('sender_id', me.id).is('deleted_at', null);
+    if (lr[id]) q = q.gt('created_at', lr[id]);
+    const { count, error: e3 } = await q; return e3 ? (unread[id] || 0) : (count || 0); }));
   if (ep != epoch) return null;
+  const nu = {}; ids.forEach((id, i) => nu[id] = counts[i]); unread = nu;
   const rows = cm.map(x => { const g = [].concat(x.conversations?.groups || [])[0], o = ot[x.conversation_id];
-    return { id: x.conversation_id, title: g ? g.name : nm(o), img: g ? g.avatar_path : o?.avatar_path, isG: !!g, desc: g?.description || '', peer: g ? null : o?.id }; });
+    return { id: x.conversation_id, title: g ? g.name : nm(o), img: g ? g.avatar_path : o?.avatar_path, isG: !!g, desc: g?.description || '', peer: g ? null : o?.id, n: nu[x.conversation_id] }; });
   const old = (await idbGet(key('chats'))) || [];
   old.filter(o => !ids.includes(o.id)).forEach(o => { idbDel(key('m', o.id)); idbDel(key('mem', o.id)); });
-  await idbSet(key('chats'), rows); return rows;
+  await idbSet(key('chats'), rows); updateBadge(); return rows;
 }
 const chatAv = r => r.isG && !r.img ? `<div class="av">🫂</div>` : av(r.img, r.title, '', r.isG ? '' : r.peer);
 function drawChats(rows){
-  const m = $('#m'); if (!m || cur != 'chats' || convId) return;
+  const m = $('#m'); if (!m || cur != 'chats' || convId) return; seedUnread(rows);
   m.innerHTML = rows.length ? rows.map(r => `<div class="row" data-id="${r.id}" data-t="${esc(r.title)}">${chatAv(r)}<b>${esc(r.title)}</b></div>`).join('') : `<p>${t('empty')}</p>`;
-  m.querySelectorAll('.row').forEach(e => e.onclick = () => openChat(e.dataset.id, e.dataset.t)); hydrate(); paintRings();
+  m.querySelectorAll('.row').forEach(e => e.onclick = () => openChat(e.dataset.id, e.dataset.t)); hydrate(); paintRings(); updateBadge();
 }
 async function refreshChats(){ if (!me) return; const rows = await fetchChats(); if (!rows) return; if (convId){ const c = rows.find(r => r.id == convId); c ? paintHeader(c) : dropConv(convId); } else drawChats(rows); }
 async function dropConv(id){ // أُزلت من المحادثة
@@ -332,6 +356,7 @@ async function groupInfo(conv){
       ${adm ? `<label class="btn s o" style="cursor:pointer;display:inline-block">📷 ${A('تغيير صورة المجموعة', 'Change photo')}<input id="ga" type="file" accept="image/*" hidden></label>` : ''}</div>
       ${adm ? `<h3>${t('gname')}</h3><input id="gn2" maxlength="80" value="${esc(draft.n)}"><h3>${t('gdesc')}</h3><textarea id="gd2" rows="3" maxlength="500" placeholder="${t('gdesc')}">${esc(draft.d)}</textarea><button class="btn" id="gs">${t('save')}</button>`
         : `<h2 style="text-align:center;margin:10px 0 4px">${esc(g.name)}</h2><p style="text-align:center;color:var(--mu);white-space:pre-wrap;margin:0">${esc(g.description || '')}</p>`}
+      ${adm ? `<h3>🔗 ${A('رابط دعوة المجموعة', 'Group invite link')}</h3><div class="acts" style="justify-content:flex-start;padding:0 0 8px"><button class="btn s" id="gl1">📋 ${A('نسخ الرابط', 'Copy link')}</button><button class="btn s o" id="gl2">📤 ${A('مشاركة', 'Share')}</button><button class="btn s o" id="gl3">🔄 ${A('تجديد', 'Reset')}</button></div>` : ''}
       <h3>${A('الأعضاء', 'Members')} (${g.members.length})</h3>
       ${g.members.map(m => { const owner = m.id == g.created_by, can = adm && m.id != me.id && !owner;
         return `<div class="mem"><div class="row">${av(m.avatar_path, nm(m))}<b>${esc(nm(m))}${m.id == me.id ? ` (${A('أنت', 'you')})` : ''}${m.is_admin ? `<br><small class="badge">${owner ? '👑 ' + A('المنشئ · مشرف', 'Creator · Admin') : '⭐ ' + A('مشرف', 'Admin')}</small>` : ''}</b></div>
@@ -339,6 +364,13 @@ async function groupInfo(conv){
       <button class="btn o" id="gx">${A('إغلاق', 'Close')}</button></div>`;
     d.firstElementChild.scrollTop = top; hydrate(); q('#gx').onclick = () => d.remove();
     if (!adm) return;
+    const link = async reset => { const { data, error } = await sb.rpc('group_invite_get', { conv, do_reset: !!reset });
+      if (error){ toast(error.code == 'PGRST202' ? A('شغّل ملف simo_invite.sql في Supabase أولاً', 'Run simo_invite.sql in Supabase first') : error.message); return null; }
+      return location.origin + location.pathname + '?join=' + data; };
+    q('#gl1').onclick = async () => { const l = await link(); if (l) copyText(l); };
+    q('#gl2').onclick = async () => { const l = await link(); if (!l) return; const msg = A('انضم إلى مجموعتي «' + g.name + '» على SIMO:', 'Join my group "' + g.name + '" on SIMO:') + '\n' + l;
+      navigator.share ? navigator.share({ text: msg }).catch(() => {}) : copyText(msg); };
+    q('#gl3').onclick = async () => { if (!confirm(A('سيتوقف الرابط القديم عن العمل. متابعة؟', 'The old link will stop working. Continue?'))) return; const l = await link(true); if (l) copyText(l); };
     q('#gs').onclick = async () => { const n = q('#gn2').value.trim(), ds = q('#gd2').value.trim(); if (!n) return toast(t('gname'));
       if (await call_('group_update', { new_name: n, new_desc: ds, new_avatar: null })){ g.name = n; g.description = ds; toast(A('تم الحفظ', 'Saved')); refreshChats(); } };
     q('#ga').onchange = async e => { const f = e.target.files[0]; if (!f) return; const b = await shrink(f, 512); if (!b) return toast(A('تعذّرت قراءة الصورة', 'Could not read the image'));
@@ -481,13 +513,14 @@ async function callCheck(){
   }
   draw(true);
 }
-function resync(){ if (!me) return; refreshStories(); if (convId) loadMsgs(); else if (cur == 'chats') refreshChats(); }
+function resync(){ if (!me) return; refreshStories(); if (convId) loadMsgs(); else refreshChats(); }
 function startGlobal(){ stopGlobal();
   gch = sb.channel('global', { config: { presence: { key: me.id } } })
     .on('presence', { event: 'sync' }, () => { online = new Set(Object.keys(gch.presenceState())); paintStatus(); if (convId) renderMsgs(); })
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, pl => {
-      if (pl.new.sender_id != me.id){ ping(); markDelivered(); }
-      if (pl.new.conversation_id != convId){ syncMsgs(pl.new.conversation_id); if (cur == 'chats' && !convId) chatsSoon(); } })
+      const cv = pl.new.conversation_id;
+      if (pl.new.sender_id != me.id){ ping(); markDelivered(); if (cv != convId || document.hidden){ unread[cv] = (unread[cv] || 0) + 1; updateBadge(); } }
+      if (cv != convId){ syncMsgs(cv); if (cur == 'chats' && !convId) chatsSoon(); } })
     .subscribe(st => { if (st == 'SUBSCRIBED') gch.track({ at: Date.now() }); });
   // قنوات منفصلة حتى لا يتأثر إشعار الرسائل إن لم تُفعَّل Realtime لأحد الجداول
   extra = [
@@ -533,6 +566,7 @@ const EYE_OFF = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" str
 function authScreen(){
   const s = mode == 'signup', r = mode == 'reset', np = mode == 'newpw';
   $('#app').innerHTML = `<div class="auth"><div class="logo">SIMO</div><p>${t('tag')}</p>
+    ${localStorage.simoJoin ? `<p style="color:#9a7bff">${A('سجّل الدخول أو أنشئ حساباً للانضمام إلى المجموعة', 'Log in or sign up to join the group')}</p>` : ''}
     <h2>${t(np ? 'newpw' : mode)}</h2>
     ${np ? '' : `<input id="em" type="email" placeholder="${t('email')}" autocomplete="email">`}
     ${s ? `<input id="un" placeholder="${t('user')}" maxlength="20" autocapitalize="none">` : ''}
@@ -577,9 +611,9 @@ async function authGo(){
 async function show(tab){
   cur = tab; closeChat();
   $('#app').innerHTML = `<header><span class="logo">SIMO</span><small>${t('tag')}</small></header><main id="m"></main>
-    <nav>${tabs.map(([k, i]) => `<button class="${k == tab ? 'on' : ''}" data-k="${k}"><span>${i}</span>${t(k)}</button>`).join('')}</nav>`;
+    <nav>${tabs.map(([k, i]) => `<button class="${k == tab ? 'on' : ''}" data-k="${k}"><span>${i}</span>${t(k)}${k == 'chats' ? '<em class="nbd" id="nb" hidden></em>' : ''}</button>`).join('')}</nav>`;
   document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.k));
-  await V[tab](); hydrate(); paintRings();
+  updateBadge(); await V[tab](); hydrate(); paintRings();
 }
 function closeChat(){ if (ch) sb.removeChannel(ch); ch = null; convId = null; peer = peerSeen = null; replyTo = editing = null; }
 async function friendList(){
@@ -649,9 +683,9 @@ V.friends = async () => {
 V.groups = async () => {
   const m = $('#m');
   m.innerHTML = `<div class="card"><input id="gn" placeholder="${t('gname')}"><input id="gd" placeholder="${t('gdesc')}"><h3>${t('pick')}</h3><div id="gfr"></div><button class="btn" id="mk">${t('create')}</button></div><div id="gl"></div>`;
-  const list = rows => { if (!m.isConnected) return; const gs = rows.filter(r => r.isG);
+  const list = rows => { if (!m.isConnected) return; seedUnread(rows); const gs = rows.filter(r => r.isG);
     $('#gl').innerHTML = gs.map(g => `<div class="row" data-id="${g.id}" data-t="${esc(g.title)}">${chatAv(g)}<b>${esc(g.title)}<br><small>${esc(g.desc || '')}</small></b></div>`).join('');
-    m.querySelectorAll('.row[data-id]').forEach(e => e.onclick = () => openChat(e.dataset.id, e.dataset.t)); hydrate(); };
+    m.querySelectorAll('.row[data-id]').forEach(e => e.onclick = () => openChat(e.dataset.id, e.dataset.t)); hydrate(); setBadges(); };
   $('#mk').onclick = async () => {
     const mm = [...m.querySelectorAll('.card input[type=checkbox]:checked')].map(i => i.value), name = $('#gn').value.trim();
     if (!name) return toast(t('gname'));
@@ -720,6 +754,7 @@ async function loadMsgs(){
   await idbSet(key('mem', id), mem); if (convId != id) return;
   await renderMsgs();
   const last = msgsNow.filter(m => m.sender_id != me.id).pop();
+  if (convId == id && !document.hidden && unread[id]){ unread[id] = 0; updateBadge(); }
   if (convId == id && !document.hidden && last && ts(last.created_at) > ts(mine.last_read_at))
     sb.from('conversation_members').update({ last_read_at: new Date().toISOString() }).eq('conversation_id', id).eq('user_id', me.id).then(() => {});
 }
@@ -1110,7 +1145,21 @@ async function enter(user){
   if (me?.id != user.id) return;
   prof = prof || { id: user.id, username: user.user_metadata?.username || '?', display_name: '', bio: '' };
   navigator.storage?.persist?.().catch(() => {}); // نطلب من المتصفح عدم مسح التخزين
-  startGlobal(); if (mode != 'newpw') show('chats');
+  startGlobal(); if (mode != 'newpw'){ await show('chats'); handlePendingJoin(); }
+}
+// ===== الانضمام لمجموعة عبر الرابط: يُحفظ الرمز حتى يسجّل الشخص دخوله أو ينشئ حسابه =====
+{ const jc = new URLSearchParams(location.search).get('join');
+  if (jc && /^[a-z0-9]{8,32}$/i.test(jc)){ localStorage.simoJoin = jc; history.replaceState(null, '', location.pathname + location.hash); } }
+async function handlePendingJoin(){
+  const code = localStorage.simoJoin; if (!code || !me) return; localStorage.removeItem('simoJoin');
+  const { data: info, error } = await sb.rpc('group_invite_info', { p_code: code });
+  if (error) return toast(error.code == 'PGRST202' ? A('شغّل ملف simo_invite.sql في Supabase أولاً', 'Run simo_invite.sql in Supabase first') : error.message);
+  if (!info) return toast(A('رابط الدعوة غير صالح أو تم تجديده', 'This invite link is invalid or was reset'));
+  const name = info.name || A('المجموعة', 'the group');
+  if (!confirm(A('الانضمام إلى مجموعة «' + name + '»؟', 'Join the group "' + name + '"?'))) return;
+  const { data: conv, error: e2 } = await sb.rpc('join_group_by_code', { p_code: code });
+  if (e2) return toast(e2.message);
+  await fetchChats(); openChat(conv, name);
 }
 Object.keys(localStorage).filter(k => /^simo[CM]_/.test(k)).forEach(k => localStorage.removeItem(k)); // تنظيف التخزين القديم
 if (SUPABASE_URL.startsWith('YOUR')){
