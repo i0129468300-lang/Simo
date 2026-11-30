@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-t="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>SIMO – سيمو</title>
+<style>
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+*{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+input,textarea,select{font-size:16px!important;-webkit-user-select:text;user-select:text}
+img,video{-webkit-user-drag:none}
+:root{--bg:#0a0a1c;--cd:#14142e;--tx:#eceeff;--mu:#8a8cb8;--bd:#25254a;--g:linear-gradient(135deg,#8a4dff,#2f6bff)}
+:root[data-t=light]{--bg:#f3f3fb;--cd:#fff;--tx:#14142b;--mu:#6a6c90;--bd:#dfdff0}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:520px;height:100dvh;display:flex;flex-direction:column;background:var(--bg);padding-top:env(safe-area-inset-top,0)}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--bd)}
+header small{color:var(--mu);margin-inline-start:auto}
+.logo{font-size:24px;font-weight:800;letter-spacing:2px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+main{flex:1;overflow:auto;padding:14px 16px}
+nav{display:flex;border-top:1px solid var(--bd);background:var(--cd);padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:10px 0;font-size:11px;cursor:pointer;transition:color .2s}
+nav button span{display:block;font-size:20px}
+nav button.on{color:#9a7bff}
+input,textarea,select,button{font:inherit;color:inherit}
+input,textarea,select{width:100%;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:5px 0;outline:none}
+input:focus,textarea:focus{border-color:#8a4dff}
+.btn{background:var(--g);border:0;border-radius:14px;padding:12px 18px;color:#fff;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
+.btn.s{width:auto;padding:7px 14px;margin:0;font-size:13px}
+.btn.o{background:none;border:1px solid var(--bd);color:var(--tx)}
+.row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;cursor:pointer;transition:background .15s}
+.row:hover{background:var(--cd)}
+.row b{flex:1}
+.av{width:44px;height:44px;border-radius:50%;background:var(--g) center/cover;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.big{width:96px;height:96px;font-size:36px;margin:8px auto}
+h3{color:var(--mu);font-size:13px;margin:18px 0 6px}
+.auth{margin:auto;width:100%;padding:28px;text-align:center}
+.auth .logo{font-size:52px}
+.auth p{color:var(--mu)}
+.auth a{color:#9a7bff;cursor:pointer;display:block;margin-top:12px;font-size:14px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:8px 0}
+#ms{display:flex;flex-direction:column;gap:6px}
+.msg{max-width:80%;background:var(--cd);border:1px solid var(--bd);padding:8px 12px;border-radius:16px 16px 16px 4px;align-self:flex-start;word-break:break-word;cursor:pointer}
+.msg.me{background:var(--g);border:0;color:#fff;align-self:flex-end;border-radius:16px 16px 4px 16px}
+.msg img,.msg video{max-width:100%;border-radius:10px;display:block;margin-bottom:4px}
+.msg audio{max-width:100%}
+.msg .n{font-size:11px;opacity:.7}
+.q{border-inline-start:3px solid #fff8;padding:2px 8px;margin-bottom:4px;font-size:12px;opacity:.8}
+.meta{font-size:10px;opacity:.65;text-align:end}
+.cb{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--bd);align-items:center;padding-bottom:calc(8px + env(safe-area-inset-bottom,0))}
+.cb input{margin:0;flex:1}
+.cb button,.cb label{background:var(--cd);border:1px solid var(--bd);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;flex:none}
+#sd{background:var(--g);border:0;color:#fff}
+#rp{display:flex;gap:8px;align-items:center;padding:6px 12px;font-size:13px;color:var(--mu)}
+#rp:empty{display:none}
+#rp button{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:4px 10px;cursor:pointer}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:12px;z-index:60;max-width:90%;animation:up .25s}
+@keyframes up{from{opacity:0;transform:translate(-50%,10px)}}
+.modal{position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;padding:20px;z-index:8}
+.modal>div{background:var(--cd);border-radius:20px;padding:18px;max-width:420px;width:100%;max-height:85dvh;overflow:auto;animation:up .25s}
+.modal img,.modal video{width:100%;border-radius:12px}
+.tg{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+.av.ring{box-shadow:0 0 0 2px var(--bg),0 0 0 5px #c45cff;cursor:pointer}
+.av.ring.seen{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #6b6b7b}
+header.ch{gap:8px;padding:10px 12px}
+header.ch .av{width:38px;height:38px}
+#ht{flex:1;min-width:0;cursor:pointer}
+#ht b,#ht small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ht small{margin:0;font-weight:400;font-size:12px}
+#ht #ty:empty{display:none}
+#old{display:block;margin:0 auto 10px}
+[hidden]{display:none!important}
+.dl{display:block;background:rgba(127,127,160,.22);border:0;border-radius:10px;padding:10px 12px;margin-bottom:4px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.msg img{min-width:120px;min-height:60px}
+.mem{border-bottom:1px solid var(--bd)}
+.mem .row{padding-bottom:6px;cursor:default}
+.acts{display:flex;gap:8px;justify-content:flex-end;padding:0 10px 10px}
+.badge{color:#b99bff;font-weight:400}
+.btn.red{background:#e5484d}
+.fs{position:fixed;inset:0;width:100%;height:100%;background:#000;color:#fff;z-index:30;overflow:hidden}
+.sv-media,.sv-tap{position:absolute;inset:0}
+.sv-media img,.sv-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sv-media .sv-blur{object-fit:cover;filter:blur(30px) brightness(.5);transform:scale(1.15)}
+.sv-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:70px 24px;text-align:center;font-size:30px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sv-load{position:absolute;inset:0;display:grid;place-items:center;font-size:40px}
+.sv-tap{z-index:1;cursor:pointer;touch-action:none}
+.sv-top,.sv-bot{position:absolute;left:0;right:0;z-index:2}
+.sv-top{top:0;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 26px;background:linear-gradient(#000a,#0000)}
+.sv-bars{display:flex;gap:4px}
+.sv-bars span{flex:1;height:3px;border-radius:2px;background:#fff5;overflow:hidden}
+.sv-bars i{display:block;height:100%;background:#fff}
+.sv-head{display:flex;align-items:center;gap:10px;padding-top:10px}
+.sv-head .av{width:38px;height:38px}
+.sv-head b{flex:1;min-width:0}
+.sv-head small{font-weight:400;opacity:.8}
+.sv-btn{background:#0007;border:0;border-radius:20px;color:#fff;padding:7px 14px;cursor:pointer}
+.sv-bot{bottom:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0000,#000a);pointer-events:none}
+.sv-bot:empty{display:none}
+.sv-bot>*{pointer-events:auto}
+.sv-bot p{margin:0;font-size:18px;text-align:center;max-height:30vh;overflow:auto;overflow-wrap:anywhere}
+.sv-eye{font-size:14px}
+.sv-sheet{position:absolute;inset:0;z-index:3;background:#0006;display:flex;align-items:flex-end;justify-content:center}
+.sv-sheet>div{width:100%;max-width:520px;max-height:65%;overflow:auto;background:var(--cd);color:var(--tx);border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.sv-sheet h4{margin:0 0 8px}
+.sv-actions{display:flex;gap:8px;align-items:center;width:100%;max-width:520px}
+.sv-actions input{flex:1;min-width:0;margin:0;background:#0008;color:#fff;border-color:#fff5;border-radius:24px;padding:10px 16px}
+.sv-actions input::placeholder{color:#fffb}
+.sv-actions .sv-btn{flex:none;width:44px;height:44px;padding:0;border-radius:50%;font-size:20px}
+.heart{font-size:18px}
+.idc{text-align:center}
+.idc small{color:var(--mu);display:block}
+.idc b{display:block;font-size:28px;letter-spacing:3px;margin:4px 0 10px;-webkit-user-select:text;user-select:text}
+.intro{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;justify-content:center;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.in-box{width:100%;max-width:520px;display:flex;flex-direction:column;padding:14px 20px;min-height:0}
+.in-top{display:flex;justify-content:space-between}
+.in-body{flex:1;overflow:auto;text-align:center;min-height:0}
+.in-icon{font-size:64px;margin-top:4vh}
+.in-body ul{list-style:none;padding:0;margin:0;text-align:start}
+.in-body li{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:11px 14px;margin:8px 0;line-height:1.6}
+.in-dots{display:flex;gap:7px;justify-content:center;padding:12px 0 2px}
+.in-dots i{width:8px;height:8px;border-radius:50%;background:var(--bd)}
+.in-dots i.on{background:#8a4dff;width:22px;border-radius:5px}
+.in-nav{display:flex;gap:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ===== ضع بيانات مشروعك هنا (Project Settings ← API) — استخدم anon/public فقط، لا تضع service_role أبداً =====
+const SUPABASE_URL = 'https://wfysxuvdkfjtiaohqweo.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_jDhQSku2IYlDW8Do_iN2XQ_iTboc6BH';
+
+const T = {
+ar:{tag:'تواصل بلا حدود',login:'تسجيل الدخول',signup:'إنشاء حساب',reset:'استعادة كلمة المرور',email:'البريد الإلكتروني',pass:'كلمة المرور',user:'اسم المستخدم (a-z و 0-9 و _)',name:'الاسم',bio:'نبذة',noacc:'ليس لديك حساب؟ أنشئ حساباً',haveacc:'لديك حساب؟ سجّل الدخول',forgot:'نسيت كلمة المرور؟',check:'أرسلنا رابط التأكيد إلى بريدك. افتحه ثم سجّل الدخول.',rsent:'أرسلنا رابط الاستعادة إلى بريدك.',newpw:'كلمة المرور الجديدة',chats:'المحادثات',friends:'الأصدقاء',groups:'المجموعات',stories:'الحالات',profile:'حسابي',settings:'الإعدادات',msg:'اكتب رسالة…',del:'تم حذف هذه الرسالة',search:'ابحث باسم المستخدم',add:'إضافة',accept:'قبول',decline:'رفض',chat:'محادثة',block:'حظر',unblock:'إلغاء الحظر',create:'إنشاء المجموعة',gname:'اسم المجموعة',gdesc:'وصف المجموعة',post:'نشر',aud_friends:'الأصدقاء',aud_everyone:'الجميع',aud_only_me:'أنا فقط',seen:'شاهدها',save:'حفظ',theme:'الوضع الليلي',lang:'English',priv:'صورتي الشخصية للأصدقاء فقط',logout:'تسجيل الخروج',req:'طلبات الصداقة',myf:'أصدقائي',blk:'المحظورون',empty:'لا شيء هنا بعد.',e2ee:'ملاحظة أمنية: المحادثات مؤمَّنة بـ HTTPS وسياسات RLS والملفات في تخزين خاص، لكن التشفير التام E2EE غير مُفعَّل بعد (مرحلة لاحقة).',reply:'رد',edit:'تعديل',delete:'حذف',storytxt:'اكتب حالتك…',sent:'تم الإرسال',cfg:'عدّل SUPABASE_URL و SUPABASE_ANON_KEY داخل ملف simo.html أولاً.',typing:'يكتب…',nowrite:'لا يوجد',pick:'اختر أعضاء المجموعة من أصدقائك'},
+en:{tag:'Connect without limits',login:'Log in',signup:'Create account',reset:'Reset password',email:'Email',pass:'Password',user:'Username (a-z, 0-9, _)',name:'Name',bio:'Bio',noacc:'No account? Create one',haveacc:'Have an account? Log in',forgot:'Forgot password?',check:'We sent a confirmation link to your email. Open it, then log in.',rsent:'We sent a reset link to your email.',newpw:'New password',chats:'Chats',friends:'Friends',groups:'Groups',stories:'Stories',profile:'Me',settings:'Settings',msg:'Write a message…',del:'This message was deleted',search:'Search by username',add:'Add',accept:'Accept',decline:'Decline',chat:'Chat',block:'Block',unblock:'Unblock',create:'Create group',gname:'Group name',gdesc:'Group description',post:'Post',aud_friends:'Friends',aud_everyone:'Everyone',aud_only_me:'Only me',seen:'Seen by',save:'Save',theme:'Dark mode',lang:'العربية',priv:'Profile photo for friends only',logout:'Log out',req:'Friend requests',myf:'My friends',blk:'Blocked',empty:'Nothing here yet.',e2ee:'Security note: chats use HTTPS, RLS policies and private file storage, but end-to-end encryption (E2EE) is not enabled yet (later phase).',reply:'Reply',edit:'Edit',delete:'Delete',storytxt:'Write your story…',sent:'Sent',cfg:'Set SUPABASE_URL and SUPABASE_ANON_KEY inside simo.html first.',typing:'typing…',nowrite:'None',pick:'Pick group members from your friends'}};
+
+let L = localStorage.simoLang || 'ar', TH = localStorage.simoTheme || 'dark';
+const t = k => T[L][k] || k;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast = m => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = m; (document.fullscreenElement || document.body).append(d); setTimeout(() => d.remove(), 3500); };
+function look(){ const r = document.documentElement; r.dataset.t = TH; r.lang = L; r.dir = L == 'ar' ? 'rtl' : 'ltr'; }
+look();
+
+let sb, me, prof, cur = 'chats', mode = 'login', convId, ch, replyTo, editing, typingT, rec;
+let feed = [], seenLocal = new Set(), shown = 80, noOlder = false, msgsNow = [], extra = [], stSoon = null, chSoon = null;
+const tabs = [['chats','💬'],['friends','👥'],['groups','🫂'],['stories','✨'],['profile','👤'],['settings','⚙️']];
+
+['contextmenu'].forEach(e => document.addEventListener(e, x => { if (!/^(INPUT|TEXTAREA)$/.test(x.target.tagName)) x.preventDefault(); }));
+['gesturestart', 'gesturechange'].forEach(e => document.addEventListener(e, x => x.preventDefault()));
+const sc = new Map();
+const sign = async (p, b = 'media') => { const k = b + '/' + p, c = sc.get(k); if (c && c.x > Date.now()) return c.u;
+  const u = (await sb.storage.from(b).createSignedUrl(p, 3600)).data?.signedUrl; if (u) sc.set(k, { u, x: Date.now() + 3300e3 }); return u; }; // روابط مؤقتة مع تخزين
+const A = (a, e) => L == 'ar' ? a : e;
+let gch = null, online = new Set(), hb = null, actx = null, peer = null, peerSeen = null, lt = null;
+const loadSoon = () => { clearTimeout(lt); lt = setTimeout(loadMsgs, 120); };
+const unlock = () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state == 'suspended') actx.resume(); } catch (e) {} };
+['click', 'touchstart', 'keydown'].forEach(e => document.addEventListener(e, unlock, { passive: true }));
+const TONES = { chime: [[880, 0], [1175, .12]], pop: [[600, 0], [900, .1], [600, .2]], bell: [[1318, 0], [987, .15], [1318, .3]], soft: [[523, 0], [659, .12], [784, .24]], drop: [[1000, 0], [500, .12]] };
+const TN = { chime: ['رنين', 'Chime'], pop: ['فقاعة', 'Pop'], bell: ['جرس', 'Bell'], soft: ['ناعمة', 'Soft'], drop: ['قطرة', 'Drop'], none: ['صامت', 'Silent'] };
+function playTone(id){ try { if (id == 'none') return;
+  if (id == 'custom'){ const u = localStorage.simoToneData; if (u) new Audio(u).play(); return; }
+  unlock(); const n = actx.currentTime, g = actx.createGain(); g.connect(actx.destination); g.gain.setValueAtTime(.2, n); g.gain.exponentialRampToValueAtTime(.001, n + .7);
+  (TONES[id] || TONES.chime).forEach(([f, d]) => { const o = actx.createOscillator(); o.frequency.value = f; o.connect(g); o.start(n + d); o.stop(n + d + .25); }); } catch (e) {} }
+function ping(){ playTone(localStorage.simoTone || 'chime'); if (navigator.vibrate) navigator.vibrate(80); }
+const BGS = ['', 'linear-gradient(160deg,#1b1040,#0d2a5c)', 'linear-gradient(160deg,#0b3d3a,#0a1a2f)', 'linear-gradient(160deg,#3a0f2e,#1c1040)', 'linear-gradient(160deg,#e8e4ff,#cfe3ff)', '#000', 'linear-gradient(160deg,#fde2e4,#e2ece9)'];
+const STBG = ['linear-gradient(135deg,#8a4dff,#2f6bff)', 'linear-gradient(135deg,#ff5f6d,#ffc371)', 'linear-gradient(135deg,#11998e,#38ef7d)', 'linear-gradient(135deg,#232526,#414345)', 'linear-gradient(135deg,#f953c6,#b91d73)'];
+const bgCss = v => !v ? '' : v.startsWith('img:') ? `url(${v.slice(4)}) center/cover fixed` : BGS[+v] || '';
+function applyBg(){ const m = $('#ms')?.parentElement; if (m && convId) m.style.background = bgCss(localStorage['simoBg_' + convId] || localStorage.simoBg || ''); }
+function pickBg(key){
+  const d = document.createElement('div'); d.className = 'modal';
+  const set = v => { try { v ? localStorage[key] = v : localStorage.removeItem(key); } catch (e) { return toast(A('الصورة كبيرة جداً', 'Image too large')); } applyBg(); d.remove(); };
+  d.innerHTML = `<div><h3>${A('اختر الخلفية', 'Choose background')}</h3><div style="display:flex;flex-wrap:wrap;gap:8px">${BGS.map((g, k) => `<button data-v="${k ? k : ''}" style="width:56px;height:56px;border-radius:12px;border:1px solid var(--bd);background:${g || 'var(--bg)'};color:var(--tx)">${k ? '' : '✕'}</button>`).join('')}</div>
+    <label class="btn o" style="display:block;text-align:center;margin:12px 0">🖼 ${A('صورة من هاتفك', 'Photo from phone')}<input id="bf" type="file" accept="image/*" hidden></label><button class="btn o" id="bc">✕</button></div>`;
+  document.body.append(d); $('#bc').onclick = () => d.remove();
+  d.querySelectorAll('[data-v]').forEach(b => b.onclick = () => set(b.dataset.v));
+  $('#bf').onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
+    rd.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1000 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k;
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); set('img:' + c.toDataURL('image/jpeg', .7)); }; im.src = rd.result; }; rd.readAsDataURL(f); };
+}
+function fmtSeen(d){ const x = new Date(d), n = new Date(), tm = x.toLocaleTimeString(L, { hour: '2-digit', minute: '2-digit' });
+  return x.toDateString() == n.toDateString() ? A('اليوم ', 'today ') + tm : x.toLocaleDateString(L, { day: 'numeric', month: 'short' }) + ' ' + tm; }
+function paintStatus(){ const e = $('#ps'); if (!e || !peer) return;
+  if (online.has(peer)){ e.textContent = A('متصل الآن', 'Online'); e.style.color = '#3ddc84'; }
+  else { e.style.color = ''; e.textContent = peerSeen ? A('آخر ظهور ', 'Last seen ') + fmtSeen(peerSeen) : ''; } }
+// ===== التخزين على الجهاز (IndexedDB): k = الرسائل والقوائم ، blob = الصور والملفات ، bm = أحجامها =====
+const idb = new Promise(r => { try { const q = indexedDB.open('simo', 2);
+  q.onupgradeneeded = () => ['k', 'blob', 'bm'].forEach(n => q.result.objectStoreNames.contains(n) || q.result.createObjectStore(n));
+  q.onsuccess = () => { q.result.onversionchange = () => q.result.close(); r(q.result); }; q.onerror = q.onblocked = () => r(null); } catch (e) { r(null); } });
+const idbRun = async (s, m, f) => { const d = await idb; if (!d) return null;
+  return new Promise(r => { try { const x = d.transaction(s, m), q = f(x.objectStore(s)); x.oncomplete = () => r(q.result); x.onerror = x.onabort = () => r(null); } catch (e) { r(null); } }); };
+const idbGet = (k, s = 'k') => idbRun(s, 'readonly', o => o.get(k));
+const idbSet = (k, v, s = 'k') => idbRun(s, 'readwrite', o => o.put(v, k));
+const idbDel = (k, s = 'k') => idbRun(s, 'readwrite', o => o.delete(k));
+const idbClear = () => Promise.all(['k', 'blob', 'bm'].map(s => idbRun(s, 'readwrite', o => o.clear())));
+const key = (n, id = '') => n + '_' + me.id + (id ? '_' + id : '');
+
+// --- الوسائط: تُنزَّل مرة واحدة ثم تُقرأ من الجهاز ---
+const CACHE_MAX = 250e6, FILE_MAX = 40e6, urls = new Map(), jobs = new Map();
+let epoch = 0, trimT = null; // epoch يتغير عند تسجيل الخروج حتى لا يُحفظ شيء بعده
+const bmAll = async () => { const [k, v] = await Promise.all([idbRun('bm', 'readonly', o => o.getAllKeys()), idbRun('bm', 'readonly', o => o.getAll())]); return (k || []).map((k, i) => ({ k, ...v?.[i] })); };
+const trimSoon = () => { clearTimeout(trimT); trimT = setTimeout(async () => { const l = await bmAll(); let n = l.reduce((s, x) => s + x.size, 0);
+  for (const x of l.sort((a, b) => a.at - b.at)){ if (n <= CACHE_MAX) break; await idbDel(x.k, 'blob'); await idbDel(x.k, 'bm'); n -= x.size; } }, 3000); };
+async function localUrl(k){
+  if (urls.has(k)) return urls.get(k);
+  const b = await idbGet(k, 'blob'); if (!b) return null;
+  if (!urls.has(k)) urls.set(k, URL.createObjectURL(b));
+  idbSet(k, { size: b.size, at: Date.now() }, 'bm'); return urls.get(k);
+}
+function media(p, b = 'media'){
+  const k = b + '/' + p; if (urls.has(k)) return Promise.resolve(urls.get(k)); if (jobs.has(k)) return jobs.get(k);
+  const ep = epoch, job = (async () => {
+    const l = await localUrl(k); if (l) return l;
+    const u = await sign(p, b); if (!u) return null;
+    try { const r = await fetch(u); if (!r.ok) return u; const x = await r.blob(); if (ep != epoch) return null;
+      if (x.size <= FILE_MAX){ await idbSet(k, x, 'blob'); await idbSet(k, { size: x.size, at: Date.now() }, 'bm'); trimSoon(); }
+      const o = URL.createObjectURL(x); urls.set(k, o); return o; } catch (e) { return u; }
+  })().finally(() => jobs.delete(k));
+  jobs.set(k, job); return job;
+}
+function wipeLocal(){ epoch++; urls.forEach(u => URL.revokeObjectURL(u)); urls.clear(); jobs.clear(); sc.clear(); feed = []; seenLocal = new Set();
+  Object.keys(localStorage).filter(k => /^simo(C|M|D|Prof)_/.test(k)).forEach(k => localStorage.removeItem(k)); idbClear(); }
+
+// --- الرسائل: تُحفظ على الجهاز ويُجلب الجديد والمعدَّل فقط ---
+const SEL = '*,message_attachments(*),profiles(username)', syncing = new Map();
+const ts = d => d ? +new Date(d) : 0;
+const byTime = (a, b) => ts(a.created_at) - ts(b.created_at);
+function queued(id, fn){ const job = (syncing.get(id) || Promise.resolve()).then(fn); syncing.set(id, job.catch(() => {})); return job; }
+const syncMsgs = id => queued(id, async () => {
+  if (!me) return; const ep = epoch, k = key('m', id), c = (await idbGet(k)) || []; let got = [];
+  if (c.length){
+    const since = new Date(ts(c.at(-1).created_at) - 120000).toISOString();
+    for (let n = 0; ; n += 500){
+      const { data, error } = await sb.from('messages').select(SEL).eq('conversation_id', id)
+        .or(`created_at.gt.${since},edited_at.gt.${since},deleted_at.gt.${since}`).order('created_at').range(n, n + 499);
+      if (error) return; got.push(...data); if (data.length < 500) break;
+    }
+    const bare = c.filter(m => !m.body && !m.deleted_at && !m.message_attachments?.length).slice(-20).map(m => m.id); // مرفق لم يصل بعد
+    if (bare.length){ const { data } = await sb.from('messages').select(SEL).in('id', bare); got.push(...(data || [])); }
+  } else {
+    const { data, error } = await sb.from('messages').select(SEL).eq('conversation_id', id).order('created_at', { ascending: false }).limit(100);
+    if (error) return; got = data;
+  }
+  if (ep != epoch || !got.length) return;
+  const mp = new Map(c.map(m => [m.id, m])), first = c.length ? ts(c[0].created_at) : 0;
+  got.forEach(m => { if (mp.has(m.id) || ts(m.created_at) >= first) mp.set(m.id, m); }); // لا نترك فجوات في الرسائل القديمة
+  await idbSet(k, [...mp.values()].sort(byTime));
+});
+const loadOlder = id => queued(id, async () => {
+  const ep = epoch, k = key('m', id), c = (await idbGet(k)) || []; if (!c.length) return 0;
+  const { data, error } = await sb.from('messages').select(SEL).eq('conversation_id', id).lt('created_at', c[0].created_at).order('created_at', { ascending: false }).limit(100);
+  if (error){ toast(A('تعذّر التحميل، تحقق من الاتصال', 'Could not load, check your connection')); return -1; }
+  if (ep != epoch) return -1;
+  if (data.length) await idbSet(k, [...data.reverse(), ...c]); return data.length;
+});
+
+// --- قائمة المحادثات ---
+async function fetchChats(){
+  const ep = epoch, { data: cm, error } = await sb.from('conversation_members').select('conversation_id,conversations(kind,groups(name,description,avatar_path))').eq('user_id', me.id);
+  if (error) return null;
+  const ids = cm.map(x => x.conversation_id), ot = {};
+  if (ids.length){
+    const { data, error: e2 } = await sb.from('conversation_members').select('conversation_id,profiles(id,username,display_name,avatar_path)').in('conversation_id', ids).neq('user_id', me.id);
+    if (e2) return null; data.forEach(x => ot[x.conversation_id] = x.profiles);
+  }
+  if (ep != epoch) return null;
+  const rows = cm.map(x => { const g = [].concat(x.conversations?.groups || [])[0], o = ot[x.conversation_id];
+    return { id: x.conversation_id, title: g ? g.name : nm(o), img: g ? g.avatar_path : o?.avatar_path, isG: !!g, desc: g?.description || '', peer: g ? null : o?.id }; });
+  const old = (await idbGet(key('chats'))) || [];
+  old.filter(o => !ids.includes(o.id)).forEach(o => { idbDel(key('m', o.id)); idbDel(key('mem', o.id)); });
+  await idbSet(key('chats'), rows); return rows;
+}
+const chatAv = r => r.isG && !r.img ? `<div class="av">🫂</div>` : av(r.img, r.title, '', r.isG ? '' : r.peer);
+function drawChats(rows){
+  const m = $('#m'); if (!m || cur != 'chats' || convId) return;
+  m.innerHTML = rows.length ? rows.map(r => `<div class="row" data-id="${r.id}" data-t="${esc(r.title)}">${chatAv(r)}<b>${esc(r.title)}</b></div>`).join('') : `<p>${t('empty')}</p>`;
+  m.querySelectorAll('.row').forEach(e => e.onclick = () => openChat(e.dataset.id, e.dataset.t)); hydrate(); paintRings();
+}
+async function refreshChats(){ if (!me) return; const rows = await fetchChats(); if (!rows) return; if (convId){ const c = rows.find(r => r.id == convId); c ? paintHeader(c) : dropConv(convId); } else drawChats(rows); }
+async function dropConv(id){ // أُزلت من المحادثة
+  await idbDel(key('m', id)); await idbDel(key('mem', id)); const c = await idbGet(key('chats')); if (c) await idbSet(key('chats'), c.filter(x => x.id != id));
+  if (convId == id){ document.querySelectorAll('.modal').forEach(x => x.remove()); toast(A('لم تعد عضواً في هذه المجموعة', 'You are no longer a member')); show('chats'); }
+}
+
+// --- الحالات والحلقة حول صاحب الحالة الجديدة ---
+const active = s => ts(s.expires_at) > Date.now();
+const isSeen = s => s.user_id == me.id || seenLocal.has(s.id) || (s.story_views || []).some(v => v.viewer_id == me.id);
+async function fetchStories(){
+  const ep = epoch, { data: ss, error } = await sb.from('stories').select('*').gt('expires_at', new Date().toISOString()).order('created_at');
+  if (error) return null;
+  const { data: vw, error: e2 } = ss.length ? await sb.from('story_views').select('*').in('story_id', ss.map(x => x.id)) : { data: [] };
+  const pids = [...new Set([...ss.map(x => x.user_id), ...ss.map(x => x.shared_from).filter(Boolean), ...(vw || []).map(v => v.viewer_id)])];
+  const { data: pf, error: e3 } = pids.length ? await sb.from('profiles').select('id,username,display_name,avatar_path').in('id', pids) : { data: [] };
+  if (e2 || e3 || ep != epoch) return null;
+  const pm = Object.fromEntries(pf.map(x => [x.id, x]));
+  ss.forEach(x => { x.profiles = pm[x.user_id]; x.origin = pm[x.shared_from]; x.story_views = vw.filter(v => v.story_id == x.id && v.viewer_id != x.user_id).map(v => ({ ...v, profiles: pm[v.viewer_id] })); });
+  feed = ss; idbSet(key('stories'), ss); return ss;
+}
+function paintRings(){ if (!me) return; document.querySelectorAll('.av[data-u]').forEach(a => a.classList.toggle('ring', feed.some(s => s.user_id == a.dataset.u && active(s) && !isSeen(s)))); }
+async function refreshStories(){
+  if (!me || !(await fetchStories())) return; paintRings();
+  if (cur == 'stories' && !convId) drawStories();
+  if (SV){ const s = SV.groups[SV.g][SV.i], n = feed.find(x => x.id == s.id), e = SV.d.querySelector('#svn'); if (n && e){ s.story_views = n.story_views; paintCounts(s); } }
+}
+const storiesSoon = () => { clearTimeout(stSoon); stSoon = setTimeout(refreshStories, 500); };
+const chatsSoon = () => { clearTimeout(chSoon); chSoon = setTimeout(refreshChats, 500); };
+document.addEventListener('click', e => { const a = e.target.closest?.('.av.ring[data-u]'); if (!a) return; // الضغط على الحلقة يفتح الحالة
+  const l = feed.filter(s => s.user_id == a.dataset.u && active(s)); if (!l.length) return; e.stopPropagation(); e.preventDefault(); openStories([l]); }, true);
+const shrink = (f, max) => new Promise(r => { const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c.toBlob(r, 'image/jpeg', .8); }; im.onerror = () => r(null); im.src = rd.result; }; rd.readAsDataURL(f); });
+const rpcErr = e => toast(['PGRST202', 'PGRST204', '42703'].includes(e.code) ? A('شغّل ملف simo_update.sql في Supabase أولاً', 'Run simo_update.sql in Supabase first') : e.message);
+async function groupInfo(conv){
+  const { data: g, error } = await sb.rpc('group_info', { conv }); if (error) return rpcErr(error);
+  if (convId != conv) return;
+  const d = document.createElement('div'); d.className = 'modal'; d.style.zIndex = 25; document.body.append(d);
+  const call_ = async (fn, a) => { const { error: e } = await sb.rpc(fn, { conv, ...a }); if (e){ rpcErr(e); return false; } return true; };
+  const q = s => d.querySelector(s);
+  const draw = () => {
+    const adm = g.members.some(m => m.id == me.id && m.is_admin), top = d.firstElementChild?.scrollTop || 0;
+    const draft = q('#gn2') && adm ? { n: q('#gn2').value, d: q('#gd2').value } : { n: g.name, d: g.description || '' };
+    d.innerHTML = `<div><div style="text-align:center"><div id="gpic">${g.avatar_path ? av(g.avatar_path, g.name, 'big') : '<div class="av big">🫂</div>'}</div>
+      ${adm ? `<label class="btn s o" style="cursor:pointer;display:inline-block">📷 ${A('تغيير صورة المجموعة', 'Change photo')}<input id="ga" type="file" accept="image/*" hidden></label>` : ''}</div>
+      ${adm ? `<h3>${t('gname')}</h3><input id="gn2" maxlength="80" value="${esc(draft.n)}"><h3>${t('gdesc')}</h3><textarea id="gd2" rows="3" maxlength="500" placeholder="${t('gdesc')}">${esc(draft.d)}</textarea><button class="btn" id="gs">${t('save')}</button>`
+        : `<h2 style="text-align:center;margin:10px 0 4px">${esc(g.name)}</h2><p style="text-align:center;color:var(--mu);white-space:pre-wrap;margin:0">${esc(g.description || '')}</p>`}
+      <h3>${A('الأعضاء', 'Members')} (${g.members.length})</h3>
+      ${g.members.map(m => { const owner = m.id == g.created_by, can = adm && m.id != me.id && !owner;
+        return `<div class="mem"><div class="row">${av(m.avatar_path, nm(m))}<b>${esc(nm(m))}${m.id == me.id ? ` (${A('أنت', 'you')})` : ''}${m.is_admin ? `<br><small class="badge">${owner ? '👑 ' + A('المنشئ · مشرف', 'Creator · Admin') : '⭐ ' + A('مشرف', 'Admin')}</small>` : ''}</b></div>
+          ${can ? `<div class="acts"><button class="btn s o" data-ad="${m.id}">${m.is_admin ? A('إلغاء الإشراف', 'Remove admin') : A('تعيين مشرف', 'Make admin')}</button><button class="btn s red" data-rm="${m.id}">${A('إزالة', 'Remove')}</button></div>` : ''}</div>`; }).join('')}
+      <button class="btn o" id="gx">${A('إغلاق', 'Close')}</button></div>`;
+    d.firstElementChild.scrollTop = top; hydrate(); q('#gx').onclick = () => d.remove();
+    if (!adm) return;
+    q('#gs').onclick = async () => { const n = q('#gn2').value.trim(), ds = q('#gd2').value.trim(); if (!n) return toast(t('gname'));
+      if (await call_('group_update', { new_name: n, new_desc: ds, new_avatar: null })){ g.name = n; g.description = ds; toast(A('تم الحفظ', 'Saved')); refreshChats(); } };
+    q('#ga').onchange = async e => { const f = e.target.files[0]; if (!f) return; const b = await shrink(f, 512); if (!b) return toast(A('تعذّرت قراءة الصورة', 'Could not read the image'));
+      const path = `${me.id}/g-${conv}-${Date.now()}.jpg`, u = await sb.storage.from('avatars').upload(path, b, { contentType: 'image/jpeg' }); if (u.error) return toast(u.error.message);
+      if (await call_('group_update', { new_name: g.name, new_desc: g.description || '', new_avatar: path })){ g.avatar_path = path; draw(); refreshChats(); } };
+    d.querySelectorAll('[data-ad]').forEach(b => b.onclick = async () => { const m = g.members.find(x => x.id == b.dataset.ad); b.disabled = true;
+      if (await call_('group_set_admin', { uid: m.id, make: !m.is_admin })){ m.is_admin = !m.is_admin; draw(); } else b.disabled = false; });
+    d.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { if (!confirm(A('إزالة هذا العضو من المجموعة؟', 'Remove this member?'))) return; const uid = b.dataset.rm;
+      if (await call_('group_remove_member', { uid })){ g.members = g.members.filter(x => x.id != uid); draw(); notifyRemoved(uid, conv); } });
+  };
+  draw();
+}
+async function notifyRemoved(uid, conv){ const c = sb.channel('u:' + uid); await sub(c); await c.send({ type: 'broadcast', event: 'removed', payload: { conv } }); sb.removeChannel(c); }
+// ===== المكالمات الصوتية (WebRTC + Supabase Realtime) =====
+// خادم TURN: ضروري غالباً عندما يكون الطرفان على شبكتين مختلفتين (خصوصاً بيانات الهاتف).
+// أنشئ حساباً في خدمة TURN (مثل metered.ca) وانسخ "ICE Servers Array" والصق العناصر بين القوسين:
+const TURN_SERVERS = [
+  { urls: "stun:stun.relay.metered.ca:80" },
+  { urls: "turn:global.relay.metered.ca:80", username: "c392c744a8efc45e081d3a09", credential: "FVymxvBSk+aFdIrY" },
+  { urls: "turn:global.relay.metered.ca:80?transport=tcp", username: "c392c744a8efc45e081d3a09", credential: "FVymxvBSk+aFdIrY" },
+  { urls: "turn:global.relay.metered.ca:443", username: "c392c744a8efc45e081d3a09", credential: "FVymxvBSk+aFdIrY" },
+  { urls: "turns:global.relay.metered.ca:443?transport=tcp", username: "c392c744a8efc45e081d3a09", credential: "FVymxvBSk+aFdIrY" },
+];
+let call = null, ringT = null, uch = null, chatTitle = '';
+const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, ...TURN_SERVERS.flat()] };
+const hasTurn = () => ICE.iceServers.some(s => [].concat(s.urls).some(u => /^turns?:/.test(u)));
+const netMsg = () => hasTurn() ? A('تعذّر الربط بين الجهازين. تحقق من بيانات خادم TURN والإنترنت', 'Could not connect the two devices. Check the TURN settings and internet')
+  : A('تعذّر الربط بين الجهازين. غالباً تحتاج إلى خادم TURN لأن الشبكتين مختلفتان', 'Could not connect the two devices. A TURN server is probably needed between these networks');
+function micMsg(e){
+  if (!window.isSecureContext || !navigator.mediaDevices) return A('المكالمات تعمل فقط عند فتح التطبيق من رابط https في Chrome أو Safari', 'Calls only work when the app is opened from an https link in Chrome or Safari');
+  if (e?.name == 'NotAllowedError' || e?.name == 'SecurityError') return A('الميكروفون محظور. اسمح به من إعدادات الموقع (القفل بجانب الرابط)، وافتح الرابط في Chrome أو Safari', 'Microphone is blocked. Allow it in site settings, and open the link in Chrome or Safari');
+  if (e?.name == 'NotFoundError') return A('لا يوجد ميكروفون في هذا الجهاز', 'No microphone found');
+  if (e?.name == 'NotReadableError') return A('الميكروفون مشغول بتطبيق آخر', 'Microphone is in use by another app');
+  return e?.message || A('تعذّر بدء المكالمة', 'Could not start the call');
+}
+const sub = c => new Promise(r => { const t = setTimeout(() => r(false), 10000); c.subscribe(st => { if (st == 'SUBSCRIBED'){ clearTimeout(t); r(true); } }); });
+const sendC = (ev, payload = {}) => call?.ch.send({ type: 'broadcast', event: ev, payload });
+function callUI(name, status, btns){
+  let d = $('#cu'); if (!d){ d = document.createElement('div'); d.id = 'cu'; d.className = 'modal'; d.style.zIndex = 50; document.body.append(d); }
+  d.innerHTML = `<div style="text-align:center"><h3>📞 ${esc(name)}</h3><p id="ct" style="color:var(--mu);line-height:1.7">${status}</p><div id="cbt" style="display:flex;gap:10px;justify-content:center">${btns}</div></div>`;
+}
+const hangBtn = `<button class="btn" id="hg" style="background:#e5484d">📵</button>`;
+function inCallUI(status){
+  const track = () => call?.stream?.getAudioTracks()[0], icon = () => track()?.enabled === false ? '🔇' : '🎙';
+  callUI(call.name, status, `<button class="btn o" id="mu">${icon()}</button>${hangBtn}`);
+  $('#hg').onclick = () => endCall(true);
+  $('#mu').onclick = () => { const k = track(); if (!k) return; k.enabled = !k.enabled; $('#mu').textContent = icon(); };
+}
+function endCall(send, reason){
+  const c = call; if (!c) return; if (send) sendC('hangup', { reason }); call = null;
+  clearInterval(c.timer); clearInterval(c.rt); clearInterval(c.again); clearTimeout(c.ct); clearTimeout(ringT); c.pc?.close(); c.stream?.getTracks().forEach(k => k.stop());
+  if (c.rc) sb.removeChannel(c.rc); if (c.ch) sb.removeChannel(c.ch); $('#cu')?.remove(); $('#ra')?.remove();
+}
+function failCall(msg, reason){ // تبقى رسالة السبب ظاهرة حتى يغلقها المستخدم
+  const name = call?.name || ''; endCall(true, reason); callUI(name, esc(msg), `<button class="btn o" id="hg">${A('إغلاق', 'Close')}</button>`); $('#hg').onclick = () => $('#cu')?.remove();
+}
+function waitConnect(){ const c = call; clearTimeout(c.ct); c.ct = setTimeout(() => { if (call == c && !c.t0) failCall(netMsg(), 'net'); }, 30000); }
+function bindCall(ch){
+  const flush = () => call.q.splice(0).forEach(c => call.pc.addIceCandidate(c).catch(() => {}));
+  const safe = f => async x => { try { await f(x); } catch (e) { console.warn(e); if (call) failCall(netMsg(), 'net'); } };
+  ch.on('broadcast', { event: 'ringing' }, () => { if (!call || call.answered || call.incoming) return; call.rang = true; clearInterval(call.again); const e = $('#ct'); if (e) e.textContent = A('يرنّ الآن…', 'Ringing…'); })
+    .on('broadcast', { event: 'accept' }, safe(async () => { if (!call?.pc || call.answered || call.incoming) return; call.answered = true; clearInterval(call.again); clearTimeout(ringT); waitConnect(); inCallUI(A('جارٍ التوصيل…', 'Connecting…'));
+      const o = await call.pc.createOffer(); await call.pc.setLocalDescription(o); sendC('offer', { sdp: o }); }))
+    .on('broadcast', { event: 'offer' }, safe(async ({ payload }) => { if (!call?.pc) return; await call.pc.setRemoteDescription(payload.sdp); flush(); const a = await call.pc.createAnswer(); await call.pc.setLocalDescription(a); sendC('answer', { sdp: a }); }))
+    .on('broadcast', { event: 'answer' }, safe(async ({ payload }) => { if (!call?.pc) return; await call.pc.setRemoteDescription(payload.sdp); flush(); }))
+    .on('broadcast', { event: 'ice' }, ({ payload }) => { if (!call) return; call.pc?.remoteDescription ? call.pc.addIceCandidate(payload.c).catch(() => {}) : call.q.push(payload.c); })
+    .on('broadcast', { event: 'decline' }, () => { toast(A('رفض المكالمة', 'Call declined')); endCall(false); })
+    .on('broadcast', { event: 'hangup' }, ({ payload }) => { if (!call) return;
+      if (payload?.reason == 'net') { failCall(netMsg()); } else if (payload?.reason == 'mic') failCall(A('تعذّر تشغيل الميكروفون عند الطرف الآخر', 'The other side could not use the microphone')); else endCall(false); });
+}
+async function setupPc(){
+  const c = call, stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  if (call != c){ stream.getTracks().forEach(k => k.stop()); return false; }
+  c.stream = stream; const pc = c.pc = new RTCPeerConnection(ICE);
+  stream.getTracks().forEach(k => pc.addTrack(k, stream));
+  pc.ontrack = e => { let a = $('#ra'); if (!a){ a = document.createElement('audio'); a.id = 'ra'; a.autoplay = true; document.body.append(a); } a.srcObject = e.streams[0];
+    a.play().catch(() => { const box = $('#cbt'); if (!box || $('#spk')) return; const b = document.createElement('button'); b.className = 'btn'; b.id = 'spk'; b.textContent = '🔊 ' + A('تشغيل الصوت', 'Play audio'); b.onclick = () => { a.play(); b.remove(); }; box.prepend(b); }); };
+  pc.onicecandidate = e => e.candidate && sendC('ice', { c: e.candidate });
+  pc.onconnectionstatechange = () => { if (call != c) return;
+    if (pc.connectionState == 'connected'){ c.lost = false; if (c.t0) return; clearTimeout(ringT); clearTimeout(c.ct); c.t0 = Date.now(); inCallUI('00:00');
+      c.timer = setInterval(() => { const x = Math.floor((Date.now() - c.t0) / 1000), e = $('#ct'); if (e) e.textContent = c.lost ? A('انقطع الاتصال، جارٍ المحاولة…', 'Reconnecting…') : String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); }, 1000); }
+    if (pc.connectionState == 'disconnected') c.lost = true;
+    if (pc.connectionState == 'failed') failCall(c.t0 ? A('انقطعت المكالمة', 'Call dropped') : netMsg(), c.t0 ? undefined : 'net');
+  };
+  return true;
+}
+async function startCall(){
+  if (call) return; if (!peer) return toast(A('المكالمات متاحة في المحادثات الخاصة', 'Calls are for private chats'));
+  const name = chatTitle;
+  if (!window.isSecureContext || !navigator.mediaDevices || !window.RTCPeerConnection){ callUI(name, esc(micMsg()), `<button class="btn o" id="hg">${A('إغلاق', 'Close')}</button>`); $('#hg').onclick = () => $('#cu')?.remove(); return; }
+  const c = call = { conv: convId, peer, name, q: [] }; c.ch = sb.channel('call:' + c.conv); bindCall(c.ch);
+  callUI(name, A('جارٍ التحضير… اسمح بالميكروفون إن طُلب منك', 'Preparing… allow the microphone if asked'), hangBtn); $('#hg').onclick = () => endCall(true);
+  try { if (!(await setupPc())) return; } catch (e) { if (call == c) failCall(micMsg(e)); return; }
+  const offline = A('تعذّر الاتصال بالخادم الفوري. تحقق من الإنترنت وحاول مجدداً', 'Cannot reach the realtime server. Check your internet and retry');
+  const joined = await sub(c.ch); if (call != c) return; if (!joined) return failCall(offline);
+  callUI(name, A('جارٍ الاتصال…', 'Calling…'), hangBtn); $('#hg').onclick = () => endCall(true);
+  c.rc = sb.channel('u:' + c.peer); const ok = await sub(c.rc); if (call != c) return sb.removeChannel(c.rc); if (!ok) return failCall(offline);
+  const ring = () => c.rc.send({ type: 'broadcast', event: 'ring', payload: { conv: c.conv, from: me.id } });
+  const t0 = Date.now(); ring();
+  c.again = setInterval(() => { if (call != c || c.rang || c.answered) return clearInterval(c.again); ring(); // نعيد الرنين حتى يصل
+    if (Date.now() - t0 > 9000){ const e = $('#ct'); if (e) e.textContent = A('لم يصل الرنين بعد. يجب أن يكون التطبيق مفتوحاً على جهاز صديقك', 'Not ringing yet. The app must be open on your friend\'s device'); } }, 3000);
+  ringT = setTimeout(() => { if (call == c && !c.answered) failCall(c.rang ? A('لا يوجد رد', 'No answer') : A('لم يصل الرنين: التطبيق غير مفتوح عند صديقك أو إنترنته منقطع', 'Could not ring: the app is not open on your friend\'s device, or they are offline')); }, 40000);
+}
+async function incoming({ conv, from }){
+  if (call){ if (call.incoming && call.conv == conv && !call.answered) sendC('ringing'); return; }
+  const { data: m } = await sb.from('conversation_members').select('user_id').eq('conversation_id', conv).eq('user_id', from).maybeSingle();
+  if (!m || call) return; // التحقق أن المتصل عضو فعلي في المحادثة
+  const { data: pr } = await sb.from('profiles').select('username,display_name').eq('id', from).single(); if (call) return;
+  const c = call = { conv, peer: from, name: nm(pr), q: [], incoming: true }; c.ch = sb.channel('call:' + conv); bindCall(c.ch);
+  const joined = await sub(c.ch); if (call != c) return; if (!joined) return endCall(false);
+  closeStories(); sendC('ringing');
+  callUI(c.name, A('مكالمة واردة', 'Incoming call'), `<button class="btn" id="ac" style="background:#2fbf71">📞</button><button class="btn" id="dc" style="background:#e5484d">📵</button>`);
+  const ring = () => { playTone(localStorage.simoTone && localStorage.simoTone != 'none' ? localStorage.simoTone : 'bell'); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); }; ring(); c.rt = setInterval(ring, 2200);
+  ringT = setTimeout(() => endCall(false), 42000);
+  $('#dc').onclick = () => { sendC('decline'); endCall(false); };
+  $('#ac').onclick = async () => { c.answered = true; clearInterval(c.rt); clearTimeout(ringT); inCallUI(A('جارٍ التوصيل…', 'Connecting…'));
+    try { if (!(await setupPc())) return; } catch (e) { if (call == c) failCall(micMsg(e), 'mic'); return; }
+    waitConnect(); sendC('accept'); };
+}
+// --- فحص المكالمات: يوضّح سبب تعطلها على هذا الجهاز ---
+async function callCheck(){
+  const d = document.createElement('div'); d.className = 'modal'; d.style.zIndex = 45; document.body.append(d);
+  const lines = [], draw = done => { d.innerHTML = `<div><h3>📞 ${A('فحص المكالمات', 'Call check')}</h3>${lines.map(l => `<p style="margin:8px 0;line-height:1.7">${esc(l)}</p>`).join('')}${done ? `<button class="btn" id="kc">📋 ${A('نسخ النتيجة', 'Copy result')}</button>` : '<p>…</p>'}<button class="btn o" id="kx">${A('إغلاق', 'Close')}</button></div>`;
+    d.querySelector('#kx').onclick = () => d.remove(); if (done) d.querySelector('#kc').onclick = () => copyText(lines.join('\n')); };
+  const add = (ok, text, why = '') => { lines.push(`${ok === true ? '✅' : ok === false ? '❌' : '⚠️'} ${text}${why ? ' — ' + why : ''}`); draw(); };
+  draw();
+  const secure = !!(window.isSecureContext && navigator.mediaDevices && window.RTCPeerConnection);
+  add(secure, A('رابط آمن ومتصفح يدعم المكالمات', 'Secure link and supported browser'), secure ? '' : micMsg());
+  if (secure){ try { const s = await navigator.mediaDevices.getUserMedia({ audio: true }); s.getTracks().forEach(k => k.stop()); add(true, A('الميكروفون', 'Microphone')); } catch (e) { add(false, A('الميكروفون', 'Microphone'), micMsg(e)); } }
+  const t = sb.channel('test:' + me.id + ':' + Date.now()), rt = await sub(t); sb.removeChannel(t);
+  add(rt, A('الخادم الفوري Realtime', 'Realtime server'), rt ? '' : A('لا يمكن الوصول إليه', 'unreachable'));
+  if (window.RTCPeerConnection){
+    const types = new Set();
+    try { const pc = new RTCPeerConnection(ICE); pc.createDataChannel('x');
+      await new Promise(async r => { setTimeout(r, 9000); pc.onicecandidate = e => { if (!e.candidate) return r(); const k = / typ (\w+)/.exec(e.candidate.candidate)?.[1]; if (k) types.add(k); }; await pc.setLocalDescription(await pc.createOffer()); }); pc.close();
+    } catch (e) { add(false, A('إعداد خوادم الاتصال', 'ICE server settings'), e.message); }
+    add(types.has('srflx') ? true : null, 'STUN', types.has('srflx') ? '' : A('لم يستجب، قد تكون الشبكة تحجب الاتصال المباشر', 'no response; the network may block direct connections'));
+    if (!hasTurn()) add(null, 'TURN', A('غير مُعدّ. بدونه تفشل المكالمات غالباً بين شبكتين مختلفتين', 'not set up; calls between different networks will often fail'));
+    else add(types.has('relay'), 'TURN', types.has('relay') ? '' : A('لا يستجيب، تحقق من اسم المستخدم وكلمة السر والعنوان', 'not responding; check URL, username and password'));
+  }
+  draw(true);
+}
+function resync(){ if (!me) return; refreshStories(); if (convId) loadMsgs(); else if (cur == 'chats') refreshChats(); }
+function startGlobal(){ stopGlobal();
+  gch = sb.channel('global', { config: { presence: { key: me.id } } })
+    .on('presence', { event: 'sync' }, () => { online = new Set(Object.keys(gch.presenceState())); paintStatus(); if (convId) renderMsgs(); })
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, pl => {
+      if (pl.new.sender_id != me.id) ping();
+      if (pl.new.conversation_id != convId){ syncMsgs(pl.new.conversation_id); if (cur == 'chats' && !convId) chatsSoon(); } })
+    .subscribe(st => { if (st == 'SUBSCRIBED') gch.track({ at: Date.now() }); });
+  // قنوات منفصلة حتى لا يتأثر إشعار الرسائل إن لم تُفعَّل Realtime لأحد الجداول
+  extra = [
+    sb.channel('st:' + me.id).on('postgres_changes', { event: '*', schema: 'public', table: 'stories' }, storiesSoon).on('postgres_changes', { event: '*', schema: 'public', table: 'story_views' }, storiesSoon).subscribe(),
+    sb.channel('gr:' + me.id).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'groups' }, chatsSoon).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'conversation_members', filter: 'user_id=eq.' + me.id }, chatsSoon).subscribe()];
+  uch = sb.channel('u:' + me.id).on('broadcast', { event: 'ring' }, ({ payload }) => incoming(payload))
+    .on('broadcast', { event: 'removed' }, ({ payload }) => payload.conv == convId ? loadMsgs() : chatsSoon()).subscribe(); // العضوية تُتحقق من الخادم
+  const seen = () => me && sb.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', me.id).then(() => {});
+  seen(); hb = setInterval(() => { seen(); if (!document.hidden) resync(); }, 60000);
+  document.onvisibilitychange = () => document.hidden ? seen() : resync(); window.onpagehide = seen; window.ononline = resync;
+  refreshStories(); }
+function stopGlobal(){ endCall(true); closeStories(); if (uch) sb.removeChannel(uch); uch = null; if (gch) sb.removeChannel(gch); gch = null; extra.forEach(c => sb.removeChannel(c)); extra = []; clearInterval(hb); online = new Set(); }
+
+// ===== عرض الوسائط من الجهاز =====
+const lazy = window.IntersectionObserver ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ lazy.unobserve(x.target); fill(x.target); } }), { rootMargin: '300px' }) : null;
+async function fill(e){
+  const p = e.dataset.p, u = p && await media(p, e.dataset.b || 'media');
+  if (!u){ delete e.dataset.w; return; }
+  if (e.classList.contains('av')){ e.style.backgroundImage = `url(${u})`; e.textContent = ''; } else e.src = u;
+  e.removeAttribute('data-p');
+}
+function player(kind, src){ const v = document.createElement(kind); v.controls = true; v.src = src; if (kind == 'video') v.playsInline = true; return v; }
+function hydrate(){
+  document.querySelectorAll('[data-p]').forEach(e => { if (e.dataset.w) return; e.dataset.w = 1; lazy && /^(IMG|AUDIO)$/.test(e.tagName) ? lazy.observe(e) : fill(e); });
+  document.querySelectorAll('[data-dl]').forEach(async b => { // فيديو أو صوت كبير: ينزل عند الطلب فقط
+    if (b.dataset.w) return; b.dataset.w = 1; const p = b.dataset.dl, kind = b.dataset.k;
+    b.onclick = async () => { b.disabled = true; b.textContent = A('جارٍ التنزيل…', 'Downloading…');
+      const u = +b.dataset.s > FILE_MAX ? await sign(p) : await media(p);
+      if (!u){ b.disabled = false; b.textContent = A('تعذّر التنزيل، حاول مجدداً', 'Download failed, retry'); return; }
+      const v = player(kind, u); b.replaceWith(v); v.play().catch(() => {}); };
+    const l = await localUrl('media/' + p); if (l && b.isConnected) b.replaceWith(player(kind, l));
+  });
+  document.querySelectorAll('[data-file]').forEach(b => b.onclick = async () => { const u = await media(b.dataset.file); if (!u) return toast(A('تعذّر التنزيل', 'Download failed'));
+    const a = document.createElement('a'); a.href = u; a.download = b.dataset.name || 'file'; a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove(); });
+}
+const av = (p, n, c = '', u = '') => { const l = p && urls.get('avatars/' + p);
+  return `<div class="av ${c}" ${u ? `data-u="${esc(u)}"` : ''} ${l ? `style="background-image:url(${esc(l)})"` : p ? `data-p="${esc(p)}" data-b="avatars"` : ''}>${p ? '' : esc((n || '?')[0].toUpperCase())}</div>`; };
+const nm = p => p?.display_name || p?.username || '?';
+
+// ===== المصادقة =====
+function authScreen(){
+  const s = mode == 'signup', r = mode == 'reset', np = mode == 'newpw';
+  $('#app').innerHTML = `<div class="auth"><div class="logo">SIMO</div><p>${t('tag')}</p>
+    <h2>${t(np ? 'newpw' : mode)}</h2>
+    ${np ? '' : `<input id="em" type="email" placeholder="${t('email')}" autocomplete="email">`}
+    ${s ? `<input id="un" placeholder="${t('user')}" maxlength="20" autocapitalize="none">` : ''}
+    ${r ? '' : `<input id="pw" type="password" placeholder="${t(np ? 'newpw' : 'pass')}" minlength="8">`}
+    <button class="btn" id="go">${t(np ? 'save' : mode)}</button>
+    ${np ? '' : `<a id="m1">${t(mode == 'login' ? 'noacc' : 'haveacc')}</a>${mode == 'login' ? `<a id="m2">${t('forgot')}</a>` : ''}`}
+    <a id="lg">${t('lang')}</a></div>`;
+  $('#go').onclick = authGo;
+  if ($('#m1')) $('#m1').onclick = () => { mode = mode == 'login' ? 'signup' : 'login'; authScreen(); };
+  if ($('#m2')) $('#m2').onclick = () => { mode = 'reset'; authScreen(); };
+  $('#lg').onclick = () => { L = L == 'ar' ? 'en' : 'ar'; localStorage.simoLang = L; look(); authScreen(); };
+}
+async function authGo(){
+  const e = $('#em')?.value.trim(), p = $('#pw')?.value, back = location.href.split('#')[0];
+  let r;
+  if (mode == 'login') r = await sb.auth.signInWithPassword({ email: e, password: p });
+  else if (mode == 'signup'){
+    const u = $('#un').value.trim().toLowerCase();
+    if (!/^[a-z0-9_]{3,20}$/.test(u)) return toast(t('user'));
+    if ((p || '').length < 8) return toast(t('pass') + ' ≥ 8');
+    r = await sb.auth.signUp({ email: e, password: p, options: { data: { username: u }, emailRedirectTo: back } });
+    if (!r.error) { if (r.data?.session) return; toast(t('check')); mode = 'login'; authScreen(); return; }
+  } else if (mode == 'reset'){
+    r = await sb.auth.resetPasswordForEmail(e, { redirectTo: back });
+    if (!r.error) { toast(t('rsent')); mode = 'login'; authScreen(); return; }
+  } else {
+    r = await sb.auth.updateUser({ password: p });
+    if (!r.error) { mode = 'login'; show('chats'); return; }
+  }
+  if (r.error) toast(r.error.message);
+}
+
+// ===== الهيكل =====
+async function show(tab){
+  cur = tab; closeChat();
+  $('#app').innerHTML = `<header><span class="logo">SIMO</span><small>${t('tag')}</small></header><main id="m"></main>
+    <nav>${tabs.map(([k, i]) => `<button class="${k == tab ? 'on' : ''}" data-k="${k}"><span>${i}</span>${t(k)}</button>`).join('')}</nav>`;
+  document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.k));
+  await V[tab](); hydrate(); paintRings();
+}
+function closeChat(){ if (ch) sb.removeChannel(ch); ch = null; convId = null; peer = peerSeen = null; replyTo = editing = null; }
+async function friendList(){
+  const { data } = await sb.from('friendships').select('id,status,requester_id,addressee_id,a:profiles!requester_id(id,username,display_name,avatar_path),b:profiles!addressee_id(id,username,display_name,avatar_path)')
+    .or(`requester_id.eq.${me.id},addressee_id.eq.${me.id}`);
+  return (data || []).map(f => ({ ...f, other: f.requester_id == me.id ? f.b : f.a }));
+}
+async function startDirect(p){
+  const { data, error } = await sb.rpc('start_direct', { other: p.id });
+  if (error) return toast(error.message);
+  openChat(data, nm(p));
+}
+
+const V = {};
+V.chats = async () => {
+  const m = $('#m'), c = await idbGet(key('chats')); if (!m.isConnected) return;
+  if (c) drawChats(c); // فوراً من الجهاز
+  const rows = await fetchChats(); if (!m.isConnected) return;
+  if (rows) drawChats(rows); else if (!c) m.innerHTML = `<p>${A('تعذّر الاتصال بالخادم', 'Cannot reach the server')}</p>`;
+};
+
+// --- معرّف المستخدم (ID) ---
+const latin = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); // أرقام عربية ← إنجليزية
+const fmtId = x => String(x || '').replace(/^(\d{4})(\d{4})$/, '$1 $2');
+const idCard = () => `<div class="card idc"><small>${A('معرّفي (ID)', 'My ID')}</small>${prof.simo_id ? `<b dir="ltr">${fmtId(prof.simo_id)}</b><div><button class="btn s" id="idcp">📋 ${A('نسخ', 'Copy')}</button> <button class="btn s o" id="idsh">📤 ${A('مشاركة', 'Share')}</button></div>`
+  : `<p>${A('يظهر المعرّف بعد تشغيل ملف simo_update.sql', 'Your ID appears after running simo_update.sql')}</p>`}</div>`;
+async function copyText(x){
+  try { await navigator.clipboard.writeText(x); } catch (e) { const a = document.createElement('textarea'); a.value = x; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); if (!ok) return toast(x); }
+  toast(A('تم النسخ', 'Copied'));
+}
+function bindId(){
+  if (!$('#idcp')) return; const id = String(prof.simo_id), msg = A('أضفني على SIMO بالمعرّف: ', 'Add me on SIMO with ID: ') + id;
+  $('#idcp').onclick = () => copyText(id);
+  $('#idsh').onclick = () => navigator.share ? navigator.share({ text: msg }).catch(() => {}) : copyText(msg);
+}
+V.friends = async () => {
+  const m = $('#m'), fr = await friendList(); if (!m.isConnected) return;
+  const inc = fr.filter(f => f.status == 'pending' && f.addressee_id == me.id), ok = fr.filter(f => f.status == 'accepted');
+  m.innerHTML = `${idCard()}<input id="q" placeholder="${A('ابحث بالمعرّف ID أو اسم المستخدم', 'Search by ID or username')}" autocapitalize="none"><div id="res"></div>
+    <h3>${t('req')}</h3>${inc.map(f => `<div class="row">${av(f.other?.avatar_path, nm(f.other))}<b>${esc(nm(f.other))}</b><button class="btn s" data-a="${f.id}">${t('accept')}</button><button class="btn s o" data-d="${f.id}">${t('decline')}</button></div>`).join('') || `<p>${t('nowrite')}</p>`}
+    <h3>${t('myf')}</h3>${ok.map(f => `<div class="row">${av(f.other?.avatar_path, nm(f.other))}<b>${esc(nm(f.other))}</b><button class="btn s" data-c="${f.other.id}">${t('chat')}</button><button class="btn s o" data-b="${f.other.id}" data-f="${f.id}">${t('block')}</button></div>`).join('') || `<p>${t('empty')}</p>`}`;
+  bindId(); let seq = 0;
+  $('#q').oninput = async e => {
+    const n = ++seq, raw = latin(e.target.value.trim().toLowerCase()), id = raw.replace(/[\s-]/g, ''), byId = /^\d{8}$/.test(id), q = raw.replace(/[^a-z0-9_]/g, '');
+    if (!byId && q.length < 2) return $('#res').innerHTML = '';
+    const find = () => sb.from('profiles').select('*').neq('id', me.id);
+    let { data, error } = byId ? await find().eq('simo_id', id) : await find().ilike('username', q + '%').limit(8);
+    if (n != seq || !m.isConnected) return;
+    if (error) return rpcErr(error);
+    $('#res').innerHTML = data.map(p => { const f = fr.find(f => f.other?.id == p.id);
+      return `<div class="row">${av(p.avatar_path, nm(p))}<b>${esc(nm(p))}<br><small><bdi dir="ltr">@${esc(p.username)}${p.simo_id ? ` · ID ${esc(p.simo_id)}` : ''}</bdi></small></b>${!f ? `<button class="btn s" data-add="${p.id}">${t('add')}</button>` : `<small>${f.status == 'accepted' ? A('صديقك', 'Friend') : A('طلب معلّق', 'Pending')}</small>`}</div>`; }).join('') || `<p>${A('لا يوجد مستخدم بهذا البحث', 'No user found')}</p>`;
+    hydrate();
+    m.querySelectorAll('[data-add]').forEach(b => b.onclick = async () => { b.disabled = true;
+      const { error } = await sb.from('friendships').insert({ requester_id: me.id, addressee_id: b.dataset.add });
+      toast(error ? error.message : t('sent')); });
+  };
+  const by = (a, fn) => m.querySelectorAll(`[${a}]`).forEach(b => b.onclick = () => fn(b));
+  by('data-a', async b => { await sb.from('friendships').update({ status: 'accepted' }).eq('id', b.dataset.a); show('friends'); });
+  by('data-d', async b => { await sb.from('friendships').delete().eq('id', b.dataset.d); show('friends'); });
+  by('data-c', b => startDirect(ok.find(f => f.other.id == b.dataset.c).other));
+  by('data-b', async b => {
+    await sb.from('blocked_users').insert({ blocker_id: me.id, blocked_id: b.dataset.b });
+    await sb.from('friendships').delete().eq('id', b.dataset.f); show('friends');
+  });
+};
+
+V.groups = async () => {
+  const m = $('#m');
+  m.innerHTML = `<div class="card"><input id="gn" placeholder="${t('gname')}"><input id="gd" placeholder="${t('gdesc')}"><h3>${t('pick')}</h3><div id="gfr"></div><button class="btn" id="mk">${t('create')}</button></div><div id="gl"></div>`;
+  const list = rows => { if (!m.isConnected) return; const gs = rows.filter(r => r.isG);
+    $('#gl').innerHTML = gs.map(g => `<div class="row" data-id="${g.id}" data-t="${esc(g.title)}">${chatAv(g)}<b>${esc(g.title)}<br><small>${esc(g.desc || '')}</small></b></div>`).join('');
+    m.querySelectorAll('.row[data-id]').forEach(e => e.onclick = () => openChat(e.dataset.id, e.dataset.t)); hydrate(); };
+  $('#mk').onclick = async () => {
+    const mm = [...m.querySelectorAll('.card input[type=checkbox]:checked')].map(i => i.value), name = $('#gn').value.trim();
+    if (!name) return toast(t('gname'));
+    const { data, error } = await sb.rpc('create_group', { g_name: name, g_desc: $('#gd').value, members: mm });
+    if (error) return toast(error.message); openChat(data, name);
+  };
+  const c = await idbGet(key('chats')); if (c) list(c);
+  friendList().then(fr => { if (!m.isConnected) return; const ok = fr.filter(f => f.status == 'accepted');
+    $('#gfr').innerHTML = ok.map(f => `<label class="row"><input type="checkbox" style="width:auto" value="${f.other.id}">${esc(nm(f.other))}</label>`).join('') || `<p>${t('empty')}</p>`; });
+  const rows = await fetchChats(); if (rows) list(rows);
+};
+
+// ===== المحادثة =====
+async function openChat(id, title){
+  closeChat(); convId = id; chatTitle = title; shown = 80; noOlder = false; msgsNow = [];
+  $('#app').innerHTML = `<header class="ch"><button class="btn s o" id="bk">${L == 'ar' ? '→' : '←'}</button><div id="hav"></div><div id="ht"><b id="hn">${esc(title)}</b><small id="ps"></small><small id="ty"></small></div><button class="btn s o" id="cb">📞</button><button class="btn s o" id="gi" hidden>ℹ️</button><button class="btn s o" id="bgb">🎨</button></header>
+    <main><button class="btn s o" id="old" hidden>${A('رسائل أقدم', 'Older messages')}</button><div id="ms"></div></main><div id="rp"></div>
+    <div class="cb"><label>📎<input id="fl" type="file" hidden accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip"></label>
+    <input id="tx" placeholder="${t('msg')}" autocomplete="off"><button id="mic">🎤</button><button id="sd">➤</button></div>`;
+  $('#bk').onclick = () => show('chats');
+  $('#cb').onclick = startCall;
+  $('#gi').onclick = () => groupInfo(id);
+  $('#hav').onclick = $('#ht').onclick = () => { if (!$('#gi').hidden) groupInfo(id); };
+  $('#bgb').onclick = () => pickBg('simoBg_' + id); applyBg();
+  $('#ms').onclick = e => { if (e.target.closest('button,audio,video')) return; const x = e.target.closest('.msg'); if (x) pick(msgsNow.find(m => m.id == x.dataset.id)); };
+  $('#old').onclick = async () => { const b = $('#old'), box = $('#ms').parentElement, from = box.scrollHeight - box.scrollTop; b.disabled = true;
+    if (msgsNow.length <= shown){ const n = await loadOlder(id); if (n == 0) noOlder = true; }
+    if (convId != id) return; shown += 100; await renderMsgs(); box.scrollTop = box.scrollHeight - from; b.disabled = false; };
+  $('#sd').onclick = send;
+  $('#tx').onkeydown = e => { if (e.key == 'Enter') send(); };
+  $('#tx').oninput = () => ch && ch.send({ type: 'broadcast', event: 'typing', payload: { n: prof.username } });
+  $('#fl').onchange = e => { const f = e.target.files[0]; if (f) upload(f, f.type.startsWith('image') ? 'image' : f.type.startsWith('video') ? 'video' : f.type.startsWith('audio') ? 'audio' : 'file'); e.target.value = ''; };
+  $('#mic').onclick = voice;
+  const ev = (table, extra = {}) => ({ event: '*', schema: 'public', table, ...extra });
+  ch = sb.channel('c' + id)
+    .on('postgres_changes', ev('messages', { filter: 'conversation_id=eq.' + id }), loadSoon)
+    .on('postgres_changes', ev('message_attachments'), loadSoon)
+    .on('postgres_changes', ev('conversation_members', { filter: 'conversation_id=eq.' + id }), loadSoon)
+    .on('broadcast', { event: 'typing' }, ({ payload }) => { const e = $('#ty'); if (!e) return;
+      e.textContent = payload.n + ' ' + t('typing'); $('#ps').hidden = true; clearTimeout(typingT);
+      typingT = setTimeout(() => { if ($('#ty')){ $('#ty').textContent = ''; $('#ps').hidden = false; } }, 2000);
+    }).subscribe();
+  loadMsgs(); // يعرض المحفوظ فوراً ثم يزامن
+  const c = ((await idbGet(key('chats'))) || []).find(r => r.id == id); if (convId != id) return;
+  if (c) paintHeader(c); else refreshChats();
+}
+function paintHeader(c){
+  if (!c || c.id != convId || !$('#hn')) return;
+  chatTitle = c.title; $('#hn').textContent = c.title;
+  const h = $('#hav'), sig = [c.img, c.title, c.peer].join('|');
+  if (h.dataset.s != sig){ h.dataset.s = sig; h.innerHTML = chatAv(c); }
+  $('#cb').style.display = c.isG ? 'none' : ''; $('#gi').hidden = !c.isG;
+  if (c.isG){ peer = null; $('#ps').textContent = c.desc || A('اضغط لمعلومات المجموعة', 'Tap for group info'); $('#ps').style.color = ''; }
+  else if (peer != c.peer){ peer = c.peer; peerSeen = null; paintStatus();
+    if (peer) sb.from('profiles').select('last_seen').eq('id', peer).single().then(({ data }) => { if (peer == c.peer){ peerSeen = data?.last_seen; paintStatus(); } }); }
+  hydrate(); paintRings();
+}
+async function loadMsgs(){
+  const id = convId; if (!id) return;
+  await renderMsgs();
+  const [, { data: mem, error }] = await Promise.all([syncMsgs(id), sb.from('conversation_members').select('user_id,last_read_at').eq('conversation_id', id)]);
+  if (error || !me) return;
+  const mine = mem.find(x => x.user_id == me.id); if (!mine) return dropConv(id);
+  await idbSet(key('mem', id), mem); if (convId != id) return;
+  await renderMsgs();
+  const last = msgsNow.filter(m => m.sender_id != me.id).pop();
+  if (convId == id && !document.hidden && last && ts(last.created_at) > ts(mine.last_read_at))
+    sb.from('conversation_members').update({ last_read_at: new Date().toISOString() }).eq('conversation_id', id).eq('user_id', me.id).then(() => {});
+}
+function msgHtml(m, ms, others, group, minRead, dl){
+  const mi = m.sender_id == me.id, q = m.reply_to && ms.find(x => x.id == m.reply_to);
+  const tm = new Date(m.created_at).toLocaleTimeString(L, { hour: '2-digit', minute: '2-digit' });
+  const tick = !mi ? '' : ts(m.created_at) <= minRead ? ' <span style="color:#4da3ff;opacity:1;font-weight:700">✓✓</span>' : dl[m.id] ? ' ✓✓' : ' ✓';
+  const mb = a => a.size ? ` (${(a.size / 1048576).toFixed(1)} MB)` : '';
+  const att = a => a.kind == 'image' ? `<img data-p="${esc(a.path)}" alt="">`
+    : a.kind == 'video' || (a.kind == 'audio' && a.size > 5e6) ? `<button class="dl" data-dl="${esc(a.path)}" data-k="${a.kind}" data-s="${+a.size || 0}">▶ ${a.kind == 'video' ? A('تنزيل الفيديو', 'Download video') : A('تنزيل الصوت', 'Download audio')}${mb(a)}</button>`
+    : a.kind == 'audio' ? `<audio controls data-p="${esc(a.path)}"></audio>`
+    : `<button class="dl" data-file="${esc(a.path)}" data-name="${esc(a.name || 'file')}">📄 ${esc(a.name || 'file')}${mb(a)}</button>`;
+  return `<div class="msg ${mi ? 'me' : ''}" data-id="${m.id}">${!mi && (group || others > 1) ? `<div class="n">${esc(m.profiles?.username)}</div>` : ''}
+    ${q ? `<div class="q">${esc(q.deleted_at ? '…' : q.body || '📎')}</div>` : ''}
+    ${m.story_ref && !m.deleted_at ? `<div class="q">↩ ${m.story_ref.owner == me.id ? A('رد على حالتك', 'Replied to your status') : A('رد على حالة', 'Reply to a status')} · ${m.story_ref.kind == 'image' ? '📷' : m.story_ref.kind == 'video' ? '🎥' : '✨'} ${esc(m.story_ref.text || '')}</div>` : ''}
+    ${m.deleted_at ? `<i>${t('del')}</i>` : (m.message_attachments || []).map(att).join('') + esc(m.body || '')}
+    <div class="meta">${tm}${m.edited_at ? ' ✎' : ''}${tick}</div></div>`;
+}
+async function renderMsgs(){
+  const id = convId; if (!id) return;
+  const [ms = [], mem] = await Promise.all([idbGet(key('m', id)).then(x => x || []), idbGet(key('mem', id))]);
+  if (convId != id || !$('#ms')) return;
+  msgsNow = ms;
+  const others = (mem || []).filter(x => x.user_id != me.id), group = $('#gi') && !$('#gi').hidden;
+  const minRead = others.length ? Math.min(...others.map(x => ts(x.last_read_at))) : 0;
+  const dk = 'simoD_' + me.id + '_' + id; let dl = {}; try { dl = JSON.parse(localStorage[dk] || '{}'); } catch (e) {}
+  if (others.length == 1 && online.has(others[0].user_id)){ ms.slice(-shown).forEach(m => { if (m.sender_id == me.id) dl[m.id] = 1; }); try { localStorage[dk] = JSON.stringify(dl); } catch (e) {} }
+  const wrap = $('#ms'), box = wrap.parentElement, atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+  // نحدّث الرسائل المتغيرة فقط حتى لا يتوقف تشغيل صوت أو فيديو
+  const old = new Map([...wrap.children].map(e => [e.dataset.id, e])); let at = wrap.firstChild;
+  for (const m of ms.slice(-shown)){
+    const h = msgHtml(m, ms, others.length, group, minRead, dl); let e = old.get(String(m.id));
+    if (!e || e._h != h){ const x = document.createElement('template'); x.innerHTML = h; const n = x.content.firstElementChild; n._h = h;
+      if (e){ if (at == e) at = n; e.replaceWith(n); } e = n; }
+    old.delete(String(m.id));
+    if (e == at) at = at.nextSibling; else wrap.insertBefore(e, at);
+  }
+  old.forEach(e => e.remove());
+  $('#old').hidden = !ms.length || (ms.length <= shown && (noOlder || ms.length < 100));
+  wrap.querySelectorAll('img:not([data-h])').forEach(i => { i.dataset.h = 1; const stick = atBottom; i.addEventListener('load', () => { if (stick) box.scrollTop = box.scrollHeight; }, { once: true }); });
+  hydrate(); if (atBottom) box.scrollTop = box.scrollHeight;
+}
+function pick(m){
+  if (!m || m.deleted_at) return;
+  const mi = m.sender_id == me.id;
+  $('#rp').innerHTML = `<button id="r1">${t('reply')}</button>${mi && m.body ? `<button id="r2">${t('edit')}</button>` : ''}${mi ? `<button id="r3">${t('delete')}</button>` : ''}<button id="r0">✕</button>`;
+  $('#r0').onclick = () => { $('#rp').innerHTML = ''; replyTo = editing = null; };
+  $('#r1').onclick = () => { replyTo = m.id; $('#rp').innerHTML = `↩ ${esc((m.body || '📎').slice(0, 40))} <button id="r0">✕</button>`; $('#r0').onclick = () => { $('#rp').innerHTML = ''; replyTo = null; }; $('#tx').focus(); };
+  if (mi && m.body) $('#r2').onclick = () => { editing = m.id; $('#tx').value = m.body; $('#tx').focus(); };
+  if (mi) $('#r3').onclick = async () => { await sb.from('messages').update({ deleted_at: new Date().toISOString(), body: null }).eq('id', m.id); $('#rp').innerHTML = ''; loadMsgs(); };
+}
+async function send(){
+  const v = $('#tx').value.trim(); if (!v) return;
+  const { error } = editing
+    ? await sb.from('messages').update({ body: v, edited_at: new Date().toISOString() }).eq('id', editing)
+    : await sb.from('messages').insert({ conversation_id: convId, sender_id: me.id, body: v, reply_to: replyTo });
+  if (error) return toast(error.message);
+  $('#tx').value = ''; $('#rp').innerHTML = ''; replyTo = editing = null; loadMsgs();
+}
+async function upload(f, kind){ // الرفع بالملف الأصلي دون أي ضغط
+  const p = `${convId}/${crypto.randomUUID()}-${f.name.replace(/[^\w.-]/g, '_')}`;
+  const u = await sb.storage.from('media').upload(p, f, { contentType: f.type });
+  if (u.error) return toast(u.error.message);
+  const { data: m, error } = await sb.from('messages').insert({ conversation_id: convId, sender_id: me.id, reply_to: replyTo }).select().single();
+  if (error) return toast(error.message);
+  const a = await sb.from('message_attachments').insert({ message_id: m.id, path: p, kind, mime: f.type, size: f.size, name: f.name });
+  if (a.error) toast(a.error.message); replyTo = null; $('#rp').innerHTML = ''; loadMsgs();
+}
+async function voice(){
+  if (rec){ rec.stop(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) return toast(A('المتصفح لا يدعم التسجيل الصوتي', 'Recording not supported'));
+  let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return toast(A('اسمح للمتصفح باستخدام الميكروفون من إعدادات الموقع', 'Allow microphone access in site settings')); }
+  const mt = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(x => MediaRecorder.isTypeSupported(x)) || '', cs = [];
+  let r; try { r = new MediaRecorder(st, mt ? { mimeType: mt } : undefined); } catch (e) { st.getTracks().forEach(x => x.stop()); return toast(e.message); }
+  rec = r; const t0 = Date.now(), iv = setInterval(() => { const m = $('#mic'); if (m) m.textContent = '⏹ ' + Math.floor((Date.now() - t0) / 1000) + 's'; }, 500);
+  r.ondataavailable = e => e.data.size && cs.push(e.data);
+  r.onstop = async () => {
+    clearInterval(iv); st.getTracks().forEach(x => x.stop()); rec = null; const m = $('#mic'); if (m) m.textContent = '🎤';
+    if (!cs.length || !convId) return toast(A('لم يُسجَّل شيء', 'Nothing recorded'));
+    const base = (r.mimeType || mt || 'audio/webm').split(';')[0], ext = base.includes('mp4') ? 'm4a' : base.includes('ogg') ? 'ogg' : 'webm';
+    await upload(new File([new Blob(cs, { type: base })], 'voice.' + ext, { type: base }), 'audio');
+  };
+  r.start(1000);
+}
+
+// ===== الحالات (تختفي بعد 24 ساعة) =====
+async function getFriends(){
+  const { data } = await sb.from('friendships').select('requester_id,addressee_id,a:profiles!requester_id(id,username,display_name),b:profiles!addressee_id(id,username,display_name)').eq('status', 'accepted');
+  return (data || []).map(f => f.requester_id == me.id ? f.b : f.a);
+}
+function drawStories(){
+  const m = $('#m'); if (!m || cur != 'stories' || convId) return;
+  const g = {}; feed.filter(active).forEach(x => (g[x.user_id] = g[x.user_id] || []).push(x));
+  const all = l => l.every(isSeen), mine = g[me.id] || [], others = Object.values(g).filter(l => l[0].user_id != me.id).sort((a, b) => (all(a) - all(b)) || ts(b.at(-1).created_at) - ts(a.at(-1).created_at));
+  const tm = x => new Date(x.created_at).toLocaleTimeString(L, { hour: '2-digit', minute: '2-digit' });
+  m.innerHTML = `<div class="row" id="my">${av(prof.avatar_path, nm(prof), mine.length ? 'ring' : '')}
+      <b>${A('حالتي', 'My status')}<br><small>${mine.length ? tm(mine.at(-1)) + ' · 👁 ' + mine.reduce((n, x) => n + x.story_views.length, 0) : A('اضغط لإضافة حالة', 'Tap to add status')}</small></b>
+      <button class="btn s" id="add">＋</button></div>
+    <h4 style="color:var(--mu)">${A('آخر التحديثات', 'Recent updates')}</h4>
+    ${others.map((l, k) => `<div class="row" data-k="${k}">${av(l[0].profiles?.avatar_path, nm(l[0].profiles), all(l) ? 'ring seen' : 'ring')}<b>${esc(nm(l[0].profiles))}<br><small>${tm(l.at(-1))}</small></b></div>`).join('') || `<p>${t('empty')}</p>`}`;
+  $('#add').onclick = e => { e.stopPropagation(); composeStory(); };
+  $('#my').onclick = () => mine.length ? openStories([mine], 0, 0) : composeStory();
+  m.querySelectorAll('.row[data-k]').forEach(e => e.onclick = () => openStories(others, +e.dataset.k));
+  hydrate();
+}
+V.stories = async () => { drawStories(); if (!(await fetchStories()) && !feed.length) toast(A('تعذّر تحميل الحالات', 'Could not load statuses')); drawStories(); };
+function composeStory(){
+  let file = null, fr = null;
+  const d = document.createElement('div'); d.className = 'modal';
+  d.innerHTML = `<div><h3>${A('حالة جديدة', 'New status')}</h3>
+    <label class="btn" style="display:block;text-align:center;margin-bottom:8px">📷 ${A('صورة أو فيديو', 'Photo or video')}<input id="cf" type="file" hidden accept="image/*,video/*"></label>
+    <div id="cp"></div><textarea id="cx" rows="4" placeholder="${A('اكتب حالتك أو تعليقاً...', 'Write your status or a caption...')}" style="text-align:center;font-size:20px"></textarea><div id="cw" style="display:flex;gap:8px;margin:8px 0"></div>
+    <select id="ca"><option value="all">${A('أصدقائي', 'My friends')}</option><option value="except">${A('أصدقائي ما عدا...', 'My friends except...')}</option><option value="only">${A('مشاركة مع... فقط', 'Share only with...')}</option></select>
+    <div id="cl"></div><label class="tg"><span>🔁 ${A('السماح بإعادة المشاركة (للحالات العامة لأصدقائك)', 'Allow resharing (statuses for all friends)')}</span><input type="checkbox" id="cr" style="width:auto" checked></label><button class="btn" id="cs">${t('post')}</button> <button class="btn o" id="cc">✕</button></div>`;
+  document.body.append(d);
+  $('#cc').onclick = () => d.remove();
+  let bg = 0; const paint = () => { $('#cx').style.background = STBG[bg]; $('#cx').style.color = '#fff'; };
+  $('#cw').innerHTML = STBG.map((g, k) => `<button data-k="${k}" style="width:32px;height:32px;border-radius:50%;border:2px solid var(--bd);background:${g}"></button>`).join('');
+  document.querySelectorAll('#cw button').forEach(b => b.onclick = () => { bg = +b.dataset.k; file = null; $('#cf').value = ''; $('#cp').innerHTML = ''; paint(); }); paint();
+  $('#cf').onchange = async e => { file = e.target.files[0]; if (!file) return;
+    if (file.type.startsWith('video')){ const dur = await new Promise(r => { const v = document.createElement('video'); v.preload = 'metadata'; v.onloadedmetadata = () => r(v.duration); v.onerror = () => r(0); v.src = URL.createObjectURL(file); });
+      if (dur > 180){ file = null; e.target.value = ''; return toast(A('أقصى مدة للفيديو 3 دقائق', 'Max video length is 3 minutes')); } }
+    $('#cx').style.background = ''; $('#cx').style.color = ''; const u = URL.createObjectURL(file);
+    $('#cp').innerHTML = file.type.startsWith('video') ? `<video controls src="${u}"></video>` : `<img src="${u}">`; };
+  $('#ca').onchange = async () => {
+    if ($('#ca').value == 'all') return $('#cl').innerHTML = '';
+    fr = fr || await getFriends();
+    $('#cl').innerHTML = (fr.length ? '' : `<p>${A('لا يوجد أصدقاء بعد', 'No friends yet')}</p>`) + fr.map(f => `<label class="row" style="gap:10px"><input type="checkbox" value="${f.id}" style="width:auto"> ${esc(nm(f))}</label>`).join('');
+  };
+  $('#cs').onclick = async () => {
+    const body = $('#cx').value.trim(), mode = $('#ca').value; if (!file && !body) return toast(A('أضف صورة أو نصاً', 'Add media or text'));
+    const ids = [...d.querySelectorAll('#cl input:checked')].map(x => x.value);
+    if (mode != 'all' && !ids.length) return toast(A('اختر شخصاً واحداً على الأقل', 'Pick at least one person'));
+    $('#cs').disabled = true; let path = null, kind = 'text';
+    if (file){ kind = file.type.startsWith('video') ? 'video' : 'image'; path = `stories/${me.id}/${crypto.randomUUID()}-${file.name.replace(/[^\w.-]/g, '_')}`;
+      const u = await sb.storage.from('media').upload(path, file, { contentType: file.type }); if (u.error){ $('#cs').disabled = false; return toast(u.error.message); } }
+    const share = $('#cr').checked; const { error } = await sb.from('stories').insert({ ...(share ? {} : { allow_share: false }), user_id: me.id, kind, body: body || null, media_path: path, audience: 'friends', hidden_from: mode == 'except' ? ids : null, only_for: mode == 'only' ? ids : null, bg: kind == 'text' ? bg : null });
+    if (error){ $('#cs').disabled = false; return toast(error.message); } d.remove(); show('stories');
+  };
+}
+// --- عارض الحالة بملء الشاشة ---
+let SV = null;
+function closeStories(){
+  if (!SV) return; const { d, raf, fit } = SV; SV = null; cancelAnimationFrame(raf); window.visualViewport?.removeEventListener('resize', fit);
+  if (document.fullscreenElement == d) document.exitFullscreen().catch(() => {});
+  d.remove(); paintRings(); if (me && cur == 'stories' && !convId) drawStories();
+}
+function openStories(groups, g = 0, i){
+  closeStories(); if (!groups[g]?.length) return;
+  const d = document.createElement('div'); d.className = 'fs';
+  d.innerHTML = `<div class="sv-media"></div><div class="sv-tap"></div><div class="sv-top"></div><div class="sv-bot"></div>`;
+  document.body.append(d);
+  const v = SV = { d, groups: groups.map(l => [...l]), g, i: i ?? Math.max(0, groups[g].findIndex(s => !isSeen(s))) };
+  d.requestFullscreen?.({ navigationUI: 'hide' })?.catch(() => {});
+  v.fit = () => { const w = window.visualViewport; d.querySelector('.sv-bot').style.bottom = Math.max(0, innerHeight - w.height - w.offsetTop) + 'px'; }; // رفع حقل الرد فوق لوحة المفاتيح
+  window.visualViewport?.addEventListener('resize', v.fit);
+  // ضغطة على أحد الجانبين للتنقل ، والضغط المطوّل للإيقاف المؤقت
+  const tap = d.querySelector('.sv-tap'); let held = false, tm;
+  const release = () => { clearTimeout(tm); if (v.hold){ v.hold = false; syncPlay(); } };
+  tap.onpointerdown = () => { clearTimeout(tm); if (v.typing){ held = true; document.activeElement?.blur(); return; } held = false; tm = setTimeout(() => { held = v.hold = true; syncPlay(); }, 280); };
+  tap.onpointerup = tap.onpointercancel = tap.onpointerleave = release;
+  tap.onclick = e => { if (held){ held = false; return; } const r = tap.getBoundingClientRect(), left = e.clientX - r.left < r.width / 2; step((L == 'ar') == left ? 1 : -1); };
+  playStory();
+}
+function step(n){
+  if (!SV) return; let { g, i, groups } = SV; i += n;
+  if (i < 0){ if (g > 0) i = groups[--g].length - 1; else i = 0; }
+  else if (i >= groups[g].length){ if (g + 1 >= groups.length) return closeStories(); g++; i = 0; }
+  SV.g = g; SV.i = i; playStory();
+}
+function syncPlay(){ const x = SV?.d.querySelector('.sv-media video'); if (!x) return; if (SV.hold || SV.sheet || SV.typing) x.pause(); else if (x.paused && !x.ended) x.play().catch(() => {}); }
+function markSeen(s){
+  if (s.user_id == me.id) return Promise.resolve(); seenLocal.add(s.id); idbSet(key('seen'), [...seenLocal].slice(-1000)); paintRings();
+  return sb.from('story_views').upsert({ story_id: s.id, viewer_id: me.id }, { onConflict: 'story_id,viewer_id', ignoreDuplicates: true }).then(({ error }) => { if (error) console.warn(error.message); });
+}
+function playStory(){
+  const v = SV, d = v.d, list = v.groups[v.g], s = list[v.i], mine = s.user_id == me.id, tok = v.tok = (v.tok || 0) + 1;
+  const live = () => SV == v && v.tok == tok, q = x => d.querySelector(x);
+  cancelAnimationFrame(v.raf); v.hold = v.sheet = v.typing = false; q('.sv-sheet')?.remove();
+  const box = q('.sv-media'); box.innerHTML = ''; let ready = false, p = 0, last = 0;
+  q('.sv-top').innerHTML = `<div class="sv-bars">${list.map((_, k) => `<span><i style="width:${k < v.i ? 100 : 0}%"></i></span>`).join('')}</div>
+    <div class="sv-head">${av(s.profiles?.avatar_path, nm(s.profiles))}<b>${esc(nm(s.profiles))}<br><small>${fmtSeen(s.created_at)}${s.shared_from ? ` · 🔁 ${A('من', 'from')} ${esc(nm(s.origin))}` : ''}</small></b>${mine ? `<button class="sv-btn" id="sx">🗑</button>` : ''}<button class="sv-btn" id="sc">✕</button></div>`;
+  q('.sv-bot').innerHTML = `${s.media_path && s.body ? `<p>${esc(s.body)}</p>` : ''}${mine ? `<button class="sv-btn sv-eye" id="se">👁 <span id="svn"></span><span id="svl"></span></button>`
+    : `<div class="sv-actions"><input id="sr" maxlength="1000" autocomplete="off" placeholder="${A('رد على الحالة…', 'Reply to status…')}"><button class="sv-btn" id="rs" hidden aria-label="${A('إرسال', 'Send')}">➤</button><button class="sv-btn" id="lk" aria-label="${A('إعجاب', 'Like')}"></button>${canShare(s) ? `<button class="sv-btn" id="rsh" aria-label="${A('إعادة المشاركة', 'Reshare')}">🔁</button>` : ''}</div>`}`;
+  const bar = d.querySelectorAll('.sv-bars i')[v.i];
+  if (!s.media_path){ box.innerHTML = `<div class="sv-text" style="background:${STBG[s.bg || 0]}">${esc(s.body || '')}</div>`; ready = true; }
+  else if (s.kind == 'video'){
+    const x = document.createElement('video'); x.autoplay = true; x.playsInline = true; box.append(x);
+    x.onplaying = () => ready = true; x.onended = () => live() && step(1);
+    (async () => { const u = await localUrl('media/' + s.media_path) || await sign(s.media_path); if (!live()) return;
+      if (!u){ toast(A('تعذّر تحميل الفيديو', 'Could not load video')); return; } x.src = u;
+      x.play().catch(() => { if (!live()) return; x.muted = true; x.play().catch(() => {}); const b = document.createElement('button'); b.className = 'sv-btn'; b.textContent = '🔇';
+        b.onclick = () => { x.muted = false; b.remove(); }; q('.sv-bot').prepend(b); }); })();
+  } else {
+    box.innerHTML = `<div class="sv-load">…</div>`;
+    media(s.media_path).then(u => { if (!live()) return; if (!u){ toast(A('تعذّر تحميل الصورة', 'Could not load image')); return; }
+      const bg = new Image(), im = new Image(); bg.className = 'sv-blur'; bg.src = im.src = u; bg.alt = im.alt = '';
+      im.onload = () => { if (!live()) return; ready = true; const a = im.naturalWidth / im.naturalHeight, b = box.clientWidth / box.clientHeight;
+        im.style.objectFit = Math.min(a, b) / Math.max(a, b) > .85 ? 'cover' : 'contain'; }; // تعبئة الشاشة دون قص كبير
+      box.replaceChildren(bg, im); });
+  }
+  const seenDone = markSeen(s); hydrate();
+  if (mine) paintCounts(s); else bindActions(s, seenDone);
+  q('#sc').onclick = closeStories;
+  if (mine){
+    q('#se').onclick = () => viewers(s);
+    q('#sx').onclick = async () => { v.hold = true; syncPlay(); if (!confirm(A('حذف هذه الحالة؟', 'Delete this status?'))){ v.hold = false; return syncPlay(); }
+      const { error } = await sb.from('stories').delete().eq('id', s.id); if (error) return toast(error.message);
+      if (s.media_path) sb.storage.from('media').remove([s.media_path]);
+      feed = feed.filter(x => x.id != s.id); idbSet(key('stories'), feed); closeStories(); };
+  }
+  const frame = now => { if (!live()) return; const dt = last ? Math.min(now - last, 100) : 0; last = now;
+    const x = box.querySelector('video');
+    if (x) p = isFinite(x.duration) && x.duration ? x.currentTime / x.duration : 0;
+    else if (ready && !v.hold && !v.sheet && !v.typing && !document.hidden) p += dt / 5000;
+    bar.style.width = Math.min(100, p * 100) + '%';
+    if (!x && p >= 1) return step(1);
+    v.raf = requestAnimationFrame(frame); };
+  v.raf = requestAnimationFrame(frame);
+}
+async function viewers(s){
+  const v = SV; if (!v) return; v.sheet = true; syncPlay();
+  const sh = document.createElement('div'); sh.className = 'sv-sheet'; v.d.append(sh);
+  const draw = () => { sh.innerHTML = `<div><h4>👁 ${A('المشاهدون', 'Viewers')} (${s.story_views.length}) · ❤️ ${s.story_views.filter(x => x.liked).length}</h4>${[...s.story_views].sort((a, b) => !!b.liked - !!a.liked).map(x => { const w = x.viewed_at || x.created_at;
+      return `<div class="row">${av(x.profiles?.avatar_path, nm(x.profiles))}<b>${esc(nm(x.profiles))}${w ? `<br><small>${fmtSeen(w)}</small>` : ''}</b>${x.liked ? '<span class="heart">❤️</span>' : ''}</div>`; }).join('') || `<p>${A('لا مشاهدات بعد', 'No views yet')}</p>`}<button class="btn o">${A('إغلاق', 'Close')}</button></div>`;
+    sh.querySelector('.btn').onclick = shut; hydrate(); };
+  const shut = () => { sh.remove(); v.sheet = false; syncPlay(); };
+  sh.onclick = e => { if (e.target == sh) shut(); };
+  draw();
+  const { data, error } = await sb.from('story_views').select('*').eq('story_id', s.id); if (error || !sh.isConnected) return;
+  const vw = data.filter(x => x.viewer_id != me.id), ids = vw.map(x => x.viewer_id);
+  const { data: pf } = ids.length ? await sb.from('profiles').select('id,username,display_name,avatar_path').in('id', ids) : { data: [] };
+  if (!sh.isConnected) return;
+  s.story_views = vw.map(x => ({ ...x, profiles: (pf || []).find(p => p.id == x.viewer_id) })); if (SV == v) paintCounts(s); draw();
+}
+
+// --- الإعجاب والرد وإعادة المشاركة ---
+function paintCounts(s){ const d = SV?.d, n = d?.querySelector('#svn'); if (!n || SV.groups[SV.g][SV.i].id != s.id) return;
+  n.textContent = s.story_views.length; const k = s.story_views.filter(x => x.liked).length; d.querySelector('#svl').textContent = k ? ` · ❤️ ${k}` : ''; }
+const canShare = s => s.allow_share !== false && !s.only_for?.length && !s.hidden_from?.length; // الحالات المقيّدة لأشخاص لا تُعاد مشاركتها
+const myLike = s => !!(s.story_views || []).find(x => x.viewer_id == me.id)?.liked;
+function setLike(s, val){
+  [s, feed.find(x => x.id == s.id)].forEach(o => { if (!o) return; o.story_views = o.story_views || []; const r = o.story_views.find(x => x.viewer_id == me.id);
+    r ? r.liked = val : o.story_views.push({ story_id: o.id, viewer_id: me.id, liked: val }); });
+  idbSet(key('stories'), feed);
+}
+function bindActions(s, seenDone){
+  const v = SV, d = v.d, inp = d.querySelector('#sr'), send_ = d.querySelector('#rs'), lk = d.querySelector('#lk'), rsh = d.querySelector('#rsh');
+  const paint = () => { lk.textContent = myLike(s) ? '❤️' : '🤍'; lk.setAttribute('aria-pressed', myLike(s)); }; paint();
+  lk.onclick = async () => { const val = !myLike(s); lk.disabled = true; setLike(s, val); paint();
+    await seenDone; const { error } = await sb.from('story_views').update({ liked: val }).eq('story_id', s.id).eq('viewer_id', me.id);
+    if (error){ setLike(s, !val); paint(); rpcErr(error); } lk.disabled = false; };
+  inp.onfocus = () => { v.typing = true; syncPlay(); send_.hidden = false; if (document.fullscreenElement == d) document.exitFullscreen().catch(() => {}); };
+  inp.onblur = () => { if (inp.value.trim()) return; v.typing = false; send_.hidden = true; syncPlay(); }; // يبقى متوقفاً ما دام هناك نص
+  send_.onpointerdown = e => e.preventDefault();
+  const reply = async () => { const text = inp.value.trim(); if (!text || send_.disabled) return; send_.disabled = true;
+    const { data: conv, error } = await sb.rpc('start_direct', { other: s.user_id });
+    const err = error || (await sb.from('messages').insert({ conversation_id: conv, sender_id: me.id, body: text, story_ref: { owner: s.user_id, kind: s.kind, text: (s.body || '').slice(0, 120) } })).error;
+    send_.disabled = false; if (err) return rpcErr(err);
+    inp.value = ''; inp.blur(); inp.onblur(); toast(A('تم إرسال ردك', 'Reply sent')); syncMsgs(conv); };
+  send_.onclick = reply; inp.onkeydown = e => { if (e.key == 'Enter') reply(); };
+  if (rsh) rsh.onclick = async () => { v.hold = true; syncPlay();
+    if (confirm(A('إعادة مشاركة هذه الحالة مع أصدقائك؟', 'Reshare this status with your friends?'))){ rsh.disabled = true; if (!(await reshare(s))) rsh.disabled = false; }
+    v.hold = false; syncPlay(); };
+}
+async function reshare(s){
+  let path = null;
+  if (s.media_path){ // ننسخ الملف إلى مجلدي حتى يراه أصدقائي
+    toast(A('جارٍ المشاركة…', 'Sharing…'));
+    try { const r = await fetch(await media(s.media_path)); if (!r.ok) throw 0; const blob = await r.blob();
+      path = `stories/${me.id}/${crypto.randomUUID()}${(s.media_path.match(/\.\w+$/) || [''])[0]}`;
+      const u = await sb.storage.from('media').upload(path, blob, { contentType: blob.type }); if (u.error) throw u.error;
+    } catch (e) { toast(e?.message || A('تعذّرت إعادة المشاركة', 'Could not reshare')); return false; }
+  }
+  const { error } = await sb.from('stories').insert({ user_id: me.id, kind: s.kind, body: s.body, media_path: path, audience: 'friends', bg: s.bg, shared_story: String(s.id) });
+  if (error){ if (path) sb.storage.from('media').remove([path]); rpcErr(error); return false; }
+  toast(A('تمت إضافتها إلى حالتك', 'Added to your status')); refreshStories(); return true;
+}
+
+// ===== الملف الشخصي والإعدادات =====
+V.profile = async () => {
+  $('#m').innerHTML = `<div style="text-align:center">${av(prof.avatar_path, nm(prof), 'big')}<label class="btn s o" style="cursor:pointer">📷<input id="pf" type="file" accept="image/*" hidden></label><p>@${esc(prof.username)}</p></div>${idCard()}
+    <input id="dn" value="${esc(prof.display_name)}" placeholder="${t('name')}" maxlength="40"><textarea id="bi" rows="3" placeholder="${t('bio')}" maxlength="200">${esc(prof.bio)}</textarea>
+    <button class="btn" id="sv">${t('save')}</button>`;
+  $('#sv').onclick = async () => {
+    const { data, error } = await sb.from('profiles').update({ display_name: $('#dn').value.trim(), bio: $('#bi').value.trim() }).eq('id', me.id).select().single();
+    if (error) return toast(error.message); prof = data; toast('✓');
+  };
+  bindId();
+  $('#pf').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const p = `${me.id}/avatar-${Date.now()}`, u = await sb.storage.from('avatars').upload(p, f, { contentType: f.type });
+    if (u.error) return toast(u.error.message);
+    const old = prof.avatar_path; await sb.from('profiles').update({ avatar_path: p }).eq('id', me.id); prof.avatar_path = p;
+    if (old) sb.storage.from('avatars').remove([old]); show('profile');
+  };
+};
+V.settings = async () => {
+  const { data: bl } = await sb.from('blocked_users').select('blocked_id,profiles:profiles!blocked_id(username)');
+  if (cur != 'settings' || convId) return;
+  $('#m').innerHTML = `<div class="tg"><span>${t('theme')}</span><input type="checkbox" id="th" style="width:auto" ${TH == 'dark' ? 'checked' : ''}></div>
+    <div class="tg"><span>${t('priv')}</span><input type="checkbox" id="pv" style="width:auto" ${prof.is_private ? 'checked' : ''}></div>
+    <button class="btn o" id="lg">${t('lang')}</button>
+    <h3>${t('blk')}</h3>${(bl || []).map(b => `<div class="row"><b>@${esc(b.profiles?.username || '—')}</b><button class="btn s o" data-u="${b.blocked_id}">${t('unblock')}</button></div>`).join('') || `<p>${t('nowrite')}</p>`}
+    <p class="card" style="color:var(--mu);font-size:13px">${t('e2ee')}</p>
+    <h3>${A('الخلفية', 'Background')}</h3><button class="btn o" id="bgs">🎨 ${A('تغيير خلفية المحادثات', 'Change chat background')}</button>
+    <p style="color:var(--mu);font-size:12px">${A('لخلفية محادثة واحدة اضغط 🎨 داخلها.', 'For one chat only, tap 🎨 inside it.')}</p>
+    <h3>${A('نغمة الرسائل', 'Message tone')}</h3>
+    <div class="tg"><select id="tn">${[...Object.keys(TN), ...(localStorage.simoToneData ? ['custom'] : [])].map(k => `<option value="${k}" ${(localStorage.simoTone || 'chime') == k ? 'selected' : ''}>${k == 'custom' ? A('نغمتي', 'My tone') : TN[k][L == 'ar' ? 0 : 1]}</option>`).join('')}</select><button class="btn s o" id="tp">▶</button></div>
+    <label class="btn o" style="display:block;text-align:center;margin:8px 0">🎵 ${A('إضافة نغمة من هاتفك', 'Add tone from phone')}<input id="tf" type="file" accept="audio/*" hidden></label>
+    <button class="btn o" id="hlp">📖 ${A('دليل استخدام التطبيق', 'App guide')}</button><button class="btn o" id="kk">📞 ${A('فحص المكالمات', 'Call check')}</button><h3>${A('التخزين على الجهاز', 'On-device storage')}</h3><p id="use" style="color:var(--mu);font-size:13px"></p><button class="btn o" id="clr">${A('مسح المحادثات والملفات المحفوظة', 'Clear saved chats and files')}</button>
+    <button class="btn" id="lo">${t('logout')}</button>`;
+  $('#bgs').onclick = () => pickBg('simoBg');
+  $('#hlp').onclick = showIntro; $('#kk').onclick = callCheck;
+  $('#tn').onchange = e => { localStorage.simoTone = e.target.value; playTone(e.target.value); };
+  $('#tp').onclick = () => playTone($('#tn').value);
+  $('#tf').onchange = e => { const f = e.target.files[0]; if (!f) return; if (f.size > 1.2e6) return toast(A('الحد الأقصى 1.2 ميغابايت', 'Max 1.2 MB'));
+    const rd = new FileReader(); rd.onload = () => { try { localStorage.simoToneData = rd.result; localStorage.simoTone = 'custom'; show('settings'); playTone('custom'); } catch (x) { toast(A('الملف كبير', 'File too large')); } }; rd.readAsDataURL(f); };
+  $('#th').onchange = e => { TH = e.target.checked ? 'dark' : 'light'; localStorage.simoTheme = TH; look(); };
+  $('#pv').onchange = async e => { await sb.from('profiles').update({ is_private: e.target.checked }).eq('id', me.id); prof.is_private = e.target.checked; };
+  $('#lg').onclick = () => { L = L == 'ar' ? 'en' : 'ar'; localStorage.simoLang = L; look(); show('settings'); };
+  $('#lo').onclick = () => sb.auth.signOut();
+  bmAll().then(l => { const e = $('#use'); if (e) e.textContent = A('الملفات المحفوظة: ', 'Saved files: ') + (l.reduce((n, x) => n + x.size, 0) / 1048576).toFixed(1) + ' MB'; });
+  $('#clr').onclick = async () => { if (!confirm(A('سيُعاد تنزيلها عند الحاجة. متابعة؟', 'They will be downloaded again when needed. Continue?'))) return; wipeLocal(); feed = []; try { localStorage['simoProf_' + me.id] = JSON.stringify(prof); } catch (e) {} toast('✓'); show('settings'); refreshStories(); };
+  document.querySelectorAll('[data-u]').forEach(b => b.onclick = async () => { await sb.from('blocked_users').delete().eq('blocker_id', me.id).eq('blocked_id', b.dataset.u); show('settings'); });
+};
+
+// ===== تعليمات أول تشغيل =====
+const INTRO = [
+  ['👋', ['أهلاً بك في SIMO', 'Welcome to SIMO'], [
+    ['تطبيق للمحادثة والحالات والمجموعات', 'Chats, statuses and groups in one app'],
+    ['أنشئ حساباً ببريدك واسم مستخدم', 'Create an account with your email and a username'],
+    ['يمكنك إضافته إلى الشاشة الرئيسية من قائمة المتصفح', 'You can add it to your home screen from the browser menu']]],
+  ['👥', ['أضف أصدقاءك', 'Add your friends'], [
+    ['لكل مستخدم معرّف ID من 8 أرقام', 'Every user has an 8-digit ID'],
+    ['من «الأصدقاء» انسخ معرّفك أو شاركه', 'Copy or share yours from the Friends tab'],
+    ['ابحث بالمعرّف أو اسم المستخدم ثم اضغط «إضافة»', 'Search by ID or username, then tap Add'],
+    ['بعد قبول الطلب يمكنكم المحادثة', 'Once the request is accepted you can chat']]],
+  ['💬', ['المحادثات', 'Chats'], [
+    ['📎 إرسال صور وفيديو وملفات، 🎤 رسالة صوتية', '📎 Send photos, videos and files, 🎤 voice messages'],
+    ['اضغط على رسالة للرد عليها، أو تعديل وحذف رسائلك', 'Tap a message to reply, or edit and delete your own'],
+    ['✓ أُرسلت، ✓✓ وصلت، ✓✓ بالأزرق قُرئت', '✓ sent, ✓✓ delivered, blue ✓✓ read'],
+    ['📞 مكالمة صوتية في المحادثة الخاصة، 🎨 تغيير الخلفية', '📞 Voice call in private chats, 🎨 change background']]],
+  ['✨', ['الحالات', 'Status'], [
+    ['اضغط ＋ لنشر صورة أو فيديو أو نص، وتختفي بعد 24 ساعة', 'Tap ＋ to post a photo, video or text; it disappears after 24 hours'],
+    ['الحلقة الملونة تعني حالة جديدة، اضغط عليها لمشاهدتها', 'A coloured ring means a new status; tap it to watch'],
+    ['اضغط يسار الشاشة للتالي ويمينها للسابق، واضغط مطولاً للإيقاف', 'Tap the right side for next, left for previous; hold to pause'],
+    ['❤️ إعجاب، رد خاص، 🔁 إعادة مشاركة', '❤️ Like, reply privately, 🔁 reshare'],
+    ['👁 في حالتك تعرض المشاهدين والمعجبين', '👁 on your own status shows viewers and likes']]],
+  ['🫂', ['المجموعات', 'Groups'], [
+    ['أنشئ مجموعة من «المجموعات» واختر أصدقاءك', 'Create a group from the Groups tab and pick friends'],
+    ['منشئ المجموعة هو المشرف ويمكنه تعيين مشرفين', 'The creator is the admin and can add more admins'],
+    ['المشرف يزيل الأعضاء ويغيّر الصورة والاسم والوصف', 'Admins remove members and change the photo, name and description'],
+    ['اضغط ℹ️ داخل المجموعة لعرض معلوماتها', 'Tap ℹ️ inside a group to see its info']]],
+  ['🔒', ['إعداداتك وخصوصيتك', 'Settings and privacy'], [
+    ['غيّر اللغة والوضع الليلي ونغمة الرسائل من «الإعدادات»', 'Change language, dark mode and message tone in Settings'],
+    ['تُحفظ المحادثات على جهازك لتظهر بسرعة، وتُمسح عند تسجيل الخروج', 'Chats are saved on your device for speed and cleared when you log out'],
+    ['الإشعارات والمكالمات تصل والتطبيق مفتوح', 'Notifications and calls arrive while the app is open'],
+    ['المحادثات غير مشفّرة تشفيراً تاماً، فلا ترسل كلمات مرور أو بيانات بنكية', 'Chats are not end-to-end encrypted, so do not send passwords or bank details']]]
+];
+function showIntro(){
+  $('.intro')?.remove(); let i = 0;
+  const d = document.createElement('div'); d.className = 'intro'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); document.body.append(d);
+  const done = () => { localStorage.simoIntro = '1'; d.remove(); };
+  const draw = () => { const [icon, title, items] = INTRO[i], k = L == 'ar' ? 0 : 1, last = i == INTRO.length - 1;
+    // اتجاه التنقل في الحالة يتبع لغة الواجهة
+    d.innerHTML = `<div class="in-box"><div class="in-top"><button class="btn s o" id="il">${t('lang')}</button><button class="btn s o" id="is">${A('تخطي', 'Skip')}</button></div>
+      <div class="in-body"><div class="in-icon">${icon}</div><h2>${title[k]}</h2><ul>${items.map(x => `<li>${x[k]}</li>`).join('')}</ul></div>
+      <div class="in-dots">${INTRO.map((_, n) => `<i class="${n == i ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="in-nav">${i ? `<button class="btn o" id="ib">${A('السابق', 'Back')}</button>` : ''}<button class="btn" id="in">${last ? A('ابدأ الآن', 'Get started') : A('التالي', 'Next')}</button></div></div>`;
+    d.querySelector('#is').onclick = done;
+    d.querySelector('#in').onclick = () => { if (last) return done(); i++; draw(); };
+    if (i) d.querySelector('#ib').onclick = () => { i--; draw(); };
+    d.querySelector('#il').onclick = () => { L = L == 'ar' ? 'en' : 'ar'; localStorage.simoLang = L; look(); draw(); if ($('.auth')) authScreen(); else if (me && !convId) show(cur); };
+  };
+  draw();
+}
+if (!localStorage.simoIntro) showIntro();
+// ===== التشغيل =====
+function storedUser(){ try { return JSON.parse(localStorage['sb-' + new URL(SUPABASE_URL).hostname.split('.')[0] + '-auth-token'] || 'null')?.user || null; } catch (e) { return null; } }
+async function enter(user){
+  if (me && me.id == user.id) return;
+  me = user; const k = 'simoProf_' + me.id; try { prof = JSON.parse(localStorage[k] || 'null'); } catch (e) { prof = null; }
+  feed = (await idbGet(key('stories'))) || []; seenLocal = new Set((await idbGet(key('seen'))) || []);
+  const fresh = sb.from('profiles').select('*').eq('id', user.id).single().then(({ data }) => { if (data && me?.id == user.id){ prof = data; try { localStorage[k] = JSON.stringify(data); } catch (e) {} } });
+  if (!prof) await fresh;
+  if (me?.id != user.id) return;
+  prof = prof || { id: user.id, username: user.user_metadata?.username || '?', display_name: '', bio: '' };
+  navigator.storage?.persist?.().catch(() => {}); // نطلب من المتصفح عدم مسح التخزين
+  startGlobal(); if (mode != 'newpw') show('chats');
+}
+Object.keys(localStorage).filter(k => /^simo[CM]_/.test(k)).forEach(k => localStorage.removeItem(k)); // تنظيف التخزين القديم
+if (SUPABASE_URL.startsWith('YOUR')){
+  $('#app').innerHTML = `<div class="auth"><div class="logo">SIMO</div><p>${t('cfg')}</p></div>`;
+} else {
+  sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  sb.auth.onAuthStateChange((ev, s) => setTimeout(async () => {
+    if (ev == 'PASSWORD_RECOVERY'){ mode = 'newpw'; return authScreen(); }
+    // بدون إنترنت تبقى الجلسة محفوظة: نفتح التطبيق من الجهاز ولا نمسح شيئاً
+    const u = s?.user || (ev != 'SIGNED_OUT' ? storedUser() : null);
+    if (u) return enter(u);
+    stopGlobal(); closeChat(); if (ev == 'SIGNED_OUT') wipeLocal(); me = prof = null; mode = 'login'; authScreen();
+  }, 0));
+}
+</script>
+</body>
+</html>
