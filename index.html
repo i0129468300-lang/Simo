@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>SIMO – سيمو</title>
+<meta name="theme-color" content="#0a0a1c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SIMO">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 <style>
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;overscroll-behavior:none}
 *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -136,6 +145,59 @@ header.ch .av{width:38px;height:38px}
 </head>
 <body>
 <div id="app"></div>
+<script>
+// ===== نافذة التثبيت المباشر (PWA): تظهر عند فتح الرابط، وهي مستقلة عن بقية التطبيق =====
+(function(){
+  const S = { g(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, s(k, v){ try { localStorage.setItem(k, v); } catch(e){} } };
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) return; // مثبّت أصلاً
+  const L = S.g('simoLang') || 'ar', A = (a, e) => L == 'ar' ? a : e, ua = navigator.userAgent;
+  const iOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform == 'MacIntel' && navigator.maxTouchPoints > 1);
+  const inApp = /FBAN|FBAV|Instagram|Snapchat|TikTok|MicroMessenger|Telegram|Line\/|; wv\)/i.test(ua);
+  const iosSafari = iOS && /safari/i.test(ua) && !/crios|fxios|edgios|opios|FBAN|FBAV|Instagram|Snapchat|TikTok|Line\//i.test(ua);
+  let dp = null, box = null;
+  const hidden = () => { const t = +S.g('simoInstallHide') || 0; return Date.now() - t < 864e5; }; // يُخفى يوماً بعد «لاحقاً»
+  const close = remember => { if (remember) S.s('simoInstallHide', Date.now()); box && box.remove(); box = null; };
+  const css = `#ins{position:fixed;inset-inline:0;bottom:0;z-index:99999;display:flex;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom,0));animation:insUp .35s ease;font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
+  @keyframes insUp{from{transform:translateY(120%)}to{transform:none}}
+  #ins>div{width:100%;max-width:500px;background:#14142e;color:#eceeff;border:1px solid #3a3a70;border-radius:24px;padding:18px;box-shadow:0 -10px 40px #000a;direction:${L == 'ar' ? 'rtl' : 'ltr'}}
+  #ins .h{display:flex;align-items:center;gap:14px}#ins img{width:56px;height:56px;border-radius:14px;flex:none}
+  #ins .h b{font-size:18px;display:block}#ins li b{font-size:inherit}#ins small{display:block;color:#9ea0cf;margin-top:3px;font-size:13px;line-height:1.5}
+  #ins ol{margin:14px 0 0;padding-inline-start:22px;color:#cfd1f5;font-size:14px;line-height:1.9}
+  #ins .a{display:flex;gap:10px;margin-top:14px}
+  #ins button{font:inherit;border:0;border-radius:14px;padding:13px 16px;cursor:pointer;font-weight:700}
+  #ins .p{flex:1;background:linear-gradient(135deg,#8a4dff,#2f6bff);color:#fff}#ins .n{background:none;border:1px solid #3a3a70;color:#cfd1f5;font-weight:500}`;
+  const copy = async () => { try { await navigator.clipboard.writeText(location.href.split('?')[0]); } catch(e){ prompt(A('انسخ الرابط', 'Copy the link'), location.href); } return true; };
+  function render(){
+    if (!box) return;
+    let steps = '', btn = '';
+    if (dp) btn = `<button class="p" id="insgo">📲 ${A('تثبيت التطبيق', 'Install app')}</button>`;
+    else if (iOS && !iosSafari){
+      steps = `<ol><li>${A('افتح هذا الرابط في متصفح <b>Safari</b>', 'Open this link in <b>Safari</b>')}</li><li>${A('ثم اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية»', 'Then tap Share → “Add to Home Screen”')}</li></ol>`;
+      btn = `<button class="p" id="inscp">📋 ${A('نسخ الرابط', 'Copy link')}</button>`;
+    } else if (iOS) steps = `<ol><li>${A('اضغط زر المشاركة', 'Tap the Share button')} <b>⬆️</b> ${A('أسفل الشاشة', 'at the bottom')}</li><li>${A('اختر «إضافة إلى الشاشة الرئيسية»', 'Choose “Add to Home Screen”')}</li><li>${A('اضغط «إضافة»', 'Tap “Add”')}</li></ol>`;
+    else if (inApp){
+      steps = `<ol><li>${A('اضغط ⋮ أو «…» أعلى الشاشة', 'Tap ⋮ or “…” at the top')}</li><li>${A('اختر «فتح في المتصفح»', 'Choose “Open in browser”')}</li><li>${A('ثم «تثبيت التطبيق»', 'Then “Install app”')}</li></ol>`;
+      btn = `<button class="p" id="inscp">📋 ${A('نسخ الرابط', 'Copy link')}</button>`;
+    } else steps = `<ol><li>${A('اضغط قائمة المتصفح ⋮', 'Open the browser menu ⋮')}</li><li>${A('اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»', 'Choose “Install app” or “Add to Home screen”')}</li></ol>`;
+    box.innerHTML = `<div><div class="h"><img src="icon-192.png" alt=""><div><b>${A('ثبّت SIMO على هاتفك', 'Install SIMO on your phone')}</b><small>${A('يفتح مباشرة من الشاشة الرئيسية كأي تطبيق، ومجاناً', 'Opens from your home screen like any app — free')}</small></div></div>${steps}<div class="a">${btn}<button class="n" id="insno">${A('لاحقاً', 'Later')}</button></div></div>`;
+    box.querySelector('#insno').onclick = () => close(true);
+    const go = box.querySelector('#insgo'), cp = box.querySelector('#inscp');
+    if (go) go.onclick = async () => { const e = dp; dp = null; try { await e.prompt(); const r = await e.userChoice; if (r.outcome == 'accepted') return close(false); } catch(x){} render(); };
+    if (cp) cp.onclick = async () => { await copy(); cp.textContent = '✓ ' + A('تم النسخ', 'Copied'); };
+  }
+  function open(){
+    if (box || hidden() || S.g('simoInstalled')) return;
+    if (!document.getElementById('insCss')){ const st = document.createElement('style'); st.id = 'insCss'; st.textContent = css; document.head.append(st); }
+    box = document.createElement('div'); box.id = 'ins'; document.body.append(box); render();
+  }
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; if (!box) open(); else render(); });
+  addEventListener('appinstalled', () => { S.s('simoInstalled', '1'); close(false); });
+  const start = () => setTimeout(open, 900);
+  document.readyState == 'loading' ? addEventListener('DOMContentLoaded', start) : start();
+})();
+</script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 // ===== ضع بيانات مشروعك هنا (Project Settings ← API) — استخدم anon/public فقط، لا تضع service_role أبداً =====
