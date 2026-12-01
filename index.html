@@ -31,6 +31,9 @@ input:focus,textarea:focus{border-color:#8a4dff}
 .btn.o{background:none;border:1px solid var(--bd);color:var(--tx)}
 .row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;cursor:pointer;transition:background .15s}
 .row:hover{background:var(--cd)}
+.menu{position:absolute;inset-inline-end:0;top:100%;margin-top:4px;background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:4px;z-index:5;box-shadow:0 6px 20px #0006;min-width:170px}
+.menu button{display:block;width:100%;background:none;border:0;padding:10px 14px;text-align:start;cursor:pointer;border-radius:8px}
+.menu button:hover{background:var(--bg)}
 .row{position:relative}
 .bd{position:absolute;top:2px;inset-inline-start:40px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg);pointer-events:none}
 nav button{position:relative}
@@ -78,6 +81,7 @@ header.ch .av{width:38px;height:38px}
 [hidden]{display:none!important}
 .dl{display:block;background:rgba(127,127,160,.22);border:0;border-radius:10px;padding:10px 12px;margin-bottom:4px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
 .msg img{min-width:120px;min-height:60px}
+.msg video{min-width:200px;min-height:120px;background:#000}
 .mem{border-bottom:1px solid var(--bd)}
 .mem .row{padding-bottom:6px;cursor:default}
 .acts{display:flex;gap:8px;justify-content:flex-end;padding:0 10px 10px}
@@ -545,7 +549,13 @@ async function fill(e){
 function player(kind, src){ const v = document.createElement(kind); v.controls = true; v.src = src; if (kind == 'video') v.playsInline = true; return v; }
 function hydrate(){
   document.querySelectorAll('[data-p]').forEach(e => { if (e.dataset.w) return; e.dataset.w = 1; lazy && /^(IMG|AUDIO)$/.test(e.tagName) ? lazy.observe(e) : fill(e); });
-  document.querySelectorAll('[data-dl]').forEach(async b => { // فيديو أو صوت كبير: ينزل عند الطلب فقط
+  document.querySelectorAll('video[data-v]').forEach(async v => { // الفيديو يظهر بأول صورة منه ويُبثّ عند التشغيل
+    if (v.dataset.w) return; v.dataset.w = 1; const p = v.dataset.v;
+    const u = (await localUrl('media/' + p)) || (await sign(p)); if (!u){ delete v.dataset.w; return; }
+    v.onerror = () => { const b = document.createElement('button'); b.className = 'dl'; b.dataset.file = p; b.dataset.name = 'video';
+      b.textContent = '📄 ' + A('تعذّر عرض الفيديو (صيغة غير مدعومة)، اضغط لتنزيله', 'Cannot play this video (unsupported format), tap to download'); v.replaceWith(b); hydrate(); };
+    v.src = u + '#t=0.1'; v.removeAttribute('data-v'); });
+  document.querySelectorAll('[data-dl]').forEach(async b => { // صوت كبير: ينزل عند الطلب فقط
     if (b.dataset.w) return; b.dataset.w = 1; const p = b.dataset.dl, kind = b.dataset.k;
     b.onclick = async () => { b.disabled = true; b.textContent = A('جارٍ التنزيل…', 'Downloading…');
       const u = +b.dataset.s > FILE_MAX ? await sign(p) : await media(p);
@@ -652,10 +662,10 @@ function bindId(){
 V.friends = async () => {
   const m = $('#m'), fr = await friendList(); if (!m.isConnected) return;
   const inc = fr.filter(f => f.status == 'pending' && f.addressee_id == me.id), ok = fr.filter(f => f.status == 'accepted');
-  m.innerHTML = `${idCard()}<input id="q" placeholder="${A('ابحث بالمعرّف ID أو اسم المستخدم', 'Search by ID or username')}" autocapitalize="none"><div id="res"></div>
+  m.innerHTML = `<input id="q" placeholder="${A('ابحث بالمعرّف ID أو اسم المستخدم', 'Search by ID or username')}" autocapitalize="none"><div id="res"></div>
     <h3>${t('req')}</h3>${inc.map(f => `<div class="row">${av(f.other?.avatar_path, nm(f.other))}<b>${esc(nm(f.other))}</b><button class="btn s" data-a="${f.id}">${t('accept')}</button><button class="btn s o" data-d="${f.id}">${t('decline')}</button></div>`).join('') || `<p>${t('nowrite')}</p>`}
     <h3>${t('myf')}</h3>${ok.map(f => `<div class="row">${av(f.other?.avatar_path, nm(f.other))}<b>${esc(nm(f.other))}</b><button class="btn s" data-c="${f.other.id}">${t('chat')}</button><button class="btn s o" data-b="${f.other.id}" data-f="${f.id}">${t('block')}</button></div>`).join('') || `<p>${t('empty')}</p>`}`;
-  bindId(); let seq = 0;
+  let seq = 0;
   $('#q').oninput = async e => {
     const n = ++seq, raw = latin(e.target.value.trim().toLowerCase()), id = raw.replace(/[\s-]/g, ''), byId = /^\d{8}$/.test(id), q = raw.replace(/[^a-z0-9_]/g, '');
     if (!byId && q.length < 2) return $('#res').innerHTML = '';
@@ -682,19 +692,32 @@ V.friends = async () => {
 
 V.groups = async () => {
   const m = $('#m');
-  m.innerHTML = `<div class="card"><input id="gn" placeholder="${t('gname')}"><input id="gd" placeholder="${t('gdesc')}"><h3>${t('pick')}</h3><div id="gfr"></div><button class="btn" id="mk">${t('create')}</button></div><div id="gl"></div>`;
+  m.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;position:relative;margin-bottom:6px"><b style="font-size:17px">${t('groups')}</b>
+    <button class="btn s o" id="dots" aria-label="${A('المزيد', 'More')}" style="font-size:20px;line-height:1">⋮</button>
+    <div class="menu" id="dm" hidden><button id="addg">➕ ${t('create')}</button></div></div><div id="gl"></div>`;
+  m.onclick = e => { if (!e.target.closest('#dots')) $('#dm').hidden = true; };
+  $('#dots').onclick = () => { $('#dm').hidden = !$('#dm').hidden; };
   const list = rows => { if (!m.isConnected) return; seedUnread(rows); const gs = rows.filter(r => r.isG);
     $('#gl').innerHTML = gs.map(g => `<div class="row" data-id="${g.id}" data-t="${esc(g.title)}">${chatAv(g)}<b>${esc(g.title)}<br><small>${esc(g.desc || '')}</small></b></div>`).join('');
     m.querySelectorAll('.row[data-id]').forEach(e => e.onclick = () => openChat(e.dataset.id, e.dataset.t)); hydrate(); setBadges(); };
-  $('#mk').onclick = async () => {
-    const mm = [...m.querySelectorAll('.card input[type=checkbox]:checked')].map(i => i.value), name = $('#gn').value.trim();
-    if (!name) return toast(t('gname'));
-    const { data, error } = await sb.rpc('create_group', { g_name: name, g_desc: $('#gd').value, members: mm });
-    if (error) return toast(error.message); openChat(data, name);
+  $('#addg').onclick = () => { // نافذة إنشاء مجموعة جديدة
+    $('#dm').hidden = true;
+    const d = document.createElement('div'); d.className = 'modal';
+    d.innerHTML = `<div><h3>${t('create')}</h3><input id="gn" maxlength="80" placeholder="${t('gname')}"><input id="gd" maxlength="500" placeholder="${t('gdesc')}"><h3>${t('pick')}</h3><div id="gfr"><p>…</p></div>
+      <button class="btn" id="mk">${t('create')}</button><button class="btn o" id="mc">✕</button></div>`;
+    document.body.append(d); const q = s => d.querySelector(s);
+    q('#mc').onclick = () => d.remove();
+    friendList().then(fr => { if (!d.isConnected) return; const ok = fr.filter(f => f.status == 'accepted');
+      q('#gfr').innerHTML = ok.map(f => `<label class="row"><input type="checkbox" style="width:auto" value="${f.other.id}">${esc(nm(f.other))}</label>`).join('') || `<p>${t('empty')}</p>`; });
+    q('#mk').onclick = async () => {
+      const mm = [...d.querySelectorAll('#gfr input:checked')].map(i => i.value), name = q('#gn').value.trim();
+      if (!name) return toast(t('gname'));
+      q('#mk').disabled = true;
+      const { data, error } = await sb.rpc('create_group', { g_name: name, g_desc: q('#gd').value, members: mm });
+      if (error){ q('#mk').disabled = false; return toast(error.message); } d.remove(); openChat(data, name);
+    };
   };
   const c = await idbGet(key('chats')); if (c) list(c);
-  friendList().then(fr => { if (!m.isConnected) return; const ok = fr.filter(f => f.status == 'accepted');
-    $('#gfr').innerHTML = ok.map(f => `<label class="row"><input type="checkbox" style="width:auto" value="${f.other.id}">${esc(nm(f.other))}</label>`).join('') || `<p>${t('empty')}</p>`; });
   const rows = await fetchChats(); if (rows) list(rows);
 };
 
@@ -764,7 +787,8 @@ function msgHtml(m, ms, others, group, minRead, dl, minDel){
   const tick = !mi ? '' : ts(m.created_at) <= minRead ? ' <span style="color:#4da3ff;opacity:1;font-weight:700">✓✓</span>' : (ts(m.created_at) <= minDel || dl[m.id]) ? ' ✓✓' : ' ✓';
   const mb = a => a.size ? ` (${(a.size / 1048576).toFixed(1)} MB)` : '';
   const att = a => a.kind == 'image' ? `<img data-p="${esc(a.path)}" alt="">`
-    : a.kind == 'video' || (a.kind == 'audio' && a.size > 5e6) ? `<button class="dl" data-dl="${esc(a.path)}" data-k="${a.kind}" data-s="${+a.size || 0}">▶ ${a.kind == 'video' ? A('تنزيل الفيديو', 'Download video') : A('تنزيل الصوت', 'Download audio')}${mb(a)}</button>`
+    : a.kind == 'video' ? `<video controls playsinline preload="metadata" data-v="${esc(a.path)}"></video>`
+    : a.kind == 'audio' && a.size > 5e6 ? `<button class="dl" data-dl="${esc(a.path)}" data-k="${a.kind}" data-s="${+a.size || 0}">▶ ${A('تنزيل الصوت', 'Download audio')}${mb(a)}</button>`
     : a.kind == 'audio' ? `<audio controls data-p="${esc(a.path)}"></audio>`
     : `<button class="dl" data-file="${esc(a.path)}" data-name="${esc(a.name || 'file')}">📄 ${esc(a.name || 'file')}${mb(a)}</button>`;
   return `<div class="msg ${mi ? 'me' : ''}" data-id="${m.id}">${!mi && (group || others > 1) ? `<div class="n">${esc(m.profiles?.username)}</div>` : ''}
